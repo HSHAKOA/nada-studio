@@ -9,7 +9,6 @@ export const CHECKOUT_KIWIFY = "";
 
 export const KIT = {
   preco: "R$ 47",
-  ancora: "R$ 97",
   botao: "Quero o kit por R$ 47",
   entrega: "Produto 100% digital. Entrega em até 24h após a confirmação do pagamento.",
 };
@@ -104,8 +103,7 @@ export const OFERTA = {
     "Google Docs e Google Planilhas, com download em Word e Excel",
     "Garantia de 7 dias",
   ],
-  rotuloPreco: "preço de lançamento, pagamento único",
-  bump: { nome: "Kit de skills de IA pra agência", preco: "R$ 27" },
+  rotuloPreco: "pagamento único",
 };
 
 export const GARANTIA = {

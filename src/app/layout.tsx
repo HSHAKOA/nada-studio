@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { ViewTransition } from "react";
-import { Archivo, Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import MotionRoot from "@/components/MotionRoot";
@@ -20,10 +21,13 @@ const archivo = Archivo({
   fallback: ["Archivo Reserva"],
 });
 
-const inter = Inter({
+// Inter servida do próprio repo (src/app/fonts): o build não depende de baixar
+// a fonte do Google, que falhava no Turbopack. É o mesmo arquivo que o Google
+// entrega (Inter v20, variável, recorte latin), com a licença OFL ao lado.
+const inter = localFont({
+  src: [{ path: "./fonts/inter-latin.woff2", weight: "400 500", style: "normal" }],
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  display: "swap",
   adjustFontFallback: false,
   fallback: ["Inter Reserva"],
 });

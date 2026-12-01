@@ -22,13 +22,10 @@ export const metadata: Metadata = {
 
 function Preco({ escuro = false }: { escuro?: boolean }) {
   return (
-    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <span className={`text-lg ${escuro ? "text-white/55" : "text-black/55"}`}>
-        de <del>{KIT.ancora}</del>
-      </span>
-      <span className="font-display text-[clamp(32px,4.2vw,52px)] font-black leading-none tracking-[-0.03em]">
-        {KIT.preco}
-      </span>
+    <p
+      className={`font-display text-[clamp(32px,4.2vw,52px)] font-black leading-none tracking-[-0.03em] ${escuro ? "text-white" : ""}`}
+    >
+      {KIT.preco}
     </p>
   );
 }
@@ -157,10 +154,6 @@ export default function KitAgenciaPage() {
                 <p className="mt-2 text-[15px] text-black/60">{OFERTA.rotuloPreco}</p>
                 <BotaoCheckout className="mt-8 w-full" />
                 <Entrega />
-                <p className="mt-6 border-t border-black/10 pt-6 text-[15px] text-black/70">
-                  No checkout dá pra levar junto o <strong className="font-medium text-black">{OFERTA.bump.nome}</strong> por{" "}
-                  {OFERTA.bump.preco}.
-                </p>
               </div>
             </div>
           </div>
