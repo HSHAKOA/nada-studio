@@ -14,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 //   data-entra="linha"    régua (.regua/.regua-topo) se desenha da esquerda
 //   data-entra="imagem"   a moldura aparece e a imagem assenta dentro dela
 //   data-entra="marcador" parênteses se abrem e o número sobe pela linha dele
+//   data-entra="fade"     o bloco só aparece (opacidade), sem se mover
 // Texto corrido não anima. Os estados iniciais ficam no CSS (globals.css).
 export default function MotionRoot() {
   const pathname = usePathname();
@@ -44,7 +45,7 @@ export default function MotionRoot() {
         });
       });
 
-      ScrollTrigger.batch('[data-entra="linha"], [data-entra="imagem"]', {
+      ScrollTrigger.batch('[data-entra="linha"], [data-entra="imagem"], [data-entra="fade"]', {
         start: "top 92%",
         once: true,
         onEnter: (lote) =>

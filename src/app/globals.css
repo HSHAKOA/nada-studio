@@ -523,6 +523,16 @@
   opacity: 0;
 }
 
+/* Fade: o bloco inteiro só aparece, sem deslocamento. Usado nas seções da
+   página de venda do kit. */
+.motion [data-entra="fade"] {
+  transition: opacity 0.8s var(--ease-out);
+}
+
+.motion [data-entra="fade"]:not(.is-in) {
+  opacity: 0;
+}
+
 .motion [data-entra="imagem"] :is(.capa-miolo, .assenta) {
   transition: scale 1.3s var(--ease-out);
   transition-delay: var(--atraso, 0ms);

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CALCULADORA } from "@/data/kit-agencia";
+import { movimentoLiberado } from "@/lib/motion";
 
 type Valores = Record<(typeof CALCULADORA.campos)[number]["id"], number>;
 
@@ -17,11 +18,80 @@ function valorHora({ meta, custos, horas }: Valores): number | null {
 
 const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
+const suave = (t: number) => 1 - Math.pow(1 - t, 3);
+
+// O número do resultado conta até o valor na primeira vez que aparece na
+// tela (0,9 s) e desliza até o novo valor quando um campo muda (0,35 s).
+// requestAnimationFrame puro, sem biblioteca, escrevendo direto no texto do
+// número: o React não renderiza de novo a cada quadro. O React continua dono
+// do valor final (é ele que aparece sem JS e sem movimento liberado).
+type Animacao = { quadro: number; atual: number | null; revelado: boolean };
+
+function escrever(el: HTMLElement | null, v: number) {
+  const texto = el?.firstChild;
+  if (texto) texto.nodeValue = brl(v);
+}
+
+function animar(el: HTMLElement | null, estado: Animacao, de: number, ate: number, ms: number) {
+  cancelAnimationFrame(estado.quadro);
+  const inicio = performance.now();
+  escrever(el, de);
+  const passo = (agora: number) => {
+    const t = Math.min(1, (agora - inicio) / ms);
+    estado.atual = de + (ate - de) * suave(t);
+    escrever(el, t < 1 ? estado.atual : ate);
+    if (t < 1) estado.quadro = requestAnimationFrame(passo);
+  };
+  estado.quadro = requestAnimationFrame(passo);
+}
+
+function useNumeroAnimado(alvo: number | null) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const estado = useRef<Animacao>({ quadro: 0, atual: alvo, revelado: false });
+
+  // Primeira aparição.
+  useEffect(() => {
+    const el = ref.current;
+    const s = estado.current;
+    if (!el || !movimentoLiberado()) {
+      s.revelado = true;
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        s.revelado = true;
+        if (s.atual !== null) animar(el, s, 0, s.atual, 900);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(s.quadro);
+    };
+  }, []);
+
+  // Campo mudou. Antes da pintura, pra não piscar o valor final.
+  useLayoutEffect(() => {
+    const s = estado.current;
+    const de = s.atual;
+    cancelAnimationFrame(s.quadro);
+    s.atual = alvo;
+    if (alvo === null || de === null || !s.revelado || !movimentoLiberado()) return;
+    animar(ref.current, s, de, alvo, 350);
+  }, [alvo]);
+
+  return ref;
+}
+
 // Área de decisão: nada se move. Campos um por linha no celular, três lado a
 // lado a partir de 768. O resultado é texto vivo (aria-live) pra leitor de tela.
 export default function CalculadoraHora() {
   const [valores, setValores] = useState<Valores>(INICIAIS);
   const resultado = valorHora(valores);
+  const numeroRef = useNumeroAnimado(resultado);
 
   return (
     <div data-escuro className="mt-16 bg-black p-8 text-white md:p-12">
@@ -52,8 +122,15 @@ export default function CalculadoraHora() {
 
       <div className="mt-10 border-t border-white/15 pt-8">
         <p className="text-[13px] uppercase tracking-[0.14em] text-white/60">Seu valor-hora mínimo</p>
-        <p aria-live="polite" className="mt-2 font-display text-[clamp(44px,8vw,112px)] font-black leading-[0.95] tracking-[-0.04em] tabular-nums">
+        <p
+          ref={numeroRef}
+          aria-hidden
+          className="mt-2 font-display text-[clamp(44px,8vw,112px)] font-black leading-[0.95] tracking-[-0.04em] tabular-nums"
+        >
           {resultado === null ? "Preencha as horas" : brl(resultado)}
+        </p>
+        <p aria-live="polite" className="sr-only">
+          {resultado === null ? "Preencha as horas" : `Seu valor-hora mínimo: ${brl(resultado)}`}
         </p>
         <p className="prose-measure mt-4 text-[15px] text-white/65">{CALCULADORA.nota}</p>
       </div>

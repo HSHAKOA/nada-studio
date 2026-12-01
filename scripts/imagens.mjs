@@ -1,19 +1,19 @@
 // Gera os recortes das capas e as larguras que o loader de imagem serve
 // (src/lib/imageLoader.ts). Rodar depois de trocar ou incluir imagem em
-// public/portfolio, public/equipe ou public/motion:  node scripts/imagens.mjs
+// public/portfolio, public/equipe, public/motion ou public/kit:  node scripts/imagens.mjs
 // O sharp vem junto com o Next; não é dependência direta do projeto.
 import sharp from "sharp";
 import { existsSync, readdirSync } from "node:fs";
 
 const DIR = "public/portfolio";
-const PASTAS = [DIR, "public/equipe", "public/motion"];
+const PASTAS = [DIR, "public/equipe", "public/motion", "public/kit"];
 const LARGURAS = [480, 960, 1600]; // iguais a images.deviceSizes do next.config.ts
 const E_VARIACAO = /-\d+\.webp$/;
 // Portfólio é quase tudo print de tela, com texto miúdo: qualidade mais alta
 // e croma sem borrar a letra. Equipe é foto: o padrão basta. Motion é pôster
 // de vídeo, quase sempre com letra: igual ao portfólio.
 const TELA = { quality: 86, smartSubsample: true };
-const WEBP = { [DIR]: TELA, "public/equipe": { quality: 80 }, "public/motion": TELA };
+const WEBP = { [DIR]: TELA, "public/equipe": { quality: 80 }, "public/motion": TELA, "public/kit": TELA };
 
 // Recorte de capa (tipos `recorte` e `numero`) = pedaço da interface real, em
 // px do arquivo de origem. Formato de cada entrada:

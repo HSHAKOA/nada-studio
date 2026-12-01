@@ -10,22 +10,34 @@ export const CHECKOUT_KIWIFY = "";
 export const KIT = {
   preco: "R$ 47",
   botao: "Quero o kit por R$ 47",
-  entrega: "Produto 100% digital. Entrega em até 24h após a confirmação do pagamento.",
+  entrega: "Produto 100% digital. Acesso imediato pela área de membros da Kiwify.",
 };
+
+// Prints dos arquivos do kit (exportados do Google Drive) montados em
+// public/kit. As larguras 480, 960 e 1600 saem de scripts/imagens.mjs.
+type Mockup = { src: string; largura: number; altura: number; alt: string; legenda?: string };
 
 export const DOBRA = {
   gancho: "O cliente pediu orçamento e você respondeu no chute?",
   titulo: "Preço, proposta e contrato prontos pra fechar cliente.",
   sub: "Baseados nos 15 arquivos que a gente usa pra fechar contrato na NADA Studio. Editáveis no Google Docs e no Google Planilhas, com 2 bônus de IA.",
+  mockup: {
+    src: "/kit/kit-topo.webp",
+    largura: 1600,
+    altura: 2000,
+    alt: "Páginas da proposta completa, do contrato e do relatório mensal do kit, abertas no Google Docs.",
+  } satisfies Mockup,
 };
 
 export const PASSOS = [
   { titulo: "Compra.", texto: "Pix ou cartão no checkout da Kiwify." },
-  { titulo: "Recebe.", texto: "O link da pasta chega no seu e-mail em até 24h após a confirmação." },
+  { titulo: "Acessa.", texto: "Acesso imediato pela área de membros da Kiwify." },
   { titulo: "Usa.", texto: "Faz a sua cópia no Google Drive e usa no próximo orçamento." },
 ];
 
-export const GRUPOS = [
+type Grupo = { nome: string; itens: [string, string, string][]; mockup?: Mockup };
+
+export const GRUPOS: Grupo[] = [
   {
     nome: "Vender",
     itens: [
@@ -35,6 +47,13 @@ export const GRUPOS = [
       ["04 e 05", "Proposta completa e proposta rápida", "Uma para cliente maior, outra de uma página."],
       ["06", "Mensagens de envio e retomada", "4 mensagens pra proposta não morrer no \"vou pensar\"."],
     ],
+    mockup: {
+      src: "/kit/kit-vender.webp",
+      largura: 1600,
+      altura: 1600,
+      alt: "Proposta completa no Google Docs e a tabela de preço no Google Planilhas, com as abas Seu custo e Pacotes.",
+      legenda: "Proposta completa e tabela de preço (abas Seu custo e Pacotes).",
+    },
   },
   {
     nome: "Fechar",
@@ -42,6 +61,13 @@ export const GRUPOS = [
       ["07", "Contrato de prestação de serviços", "Prazo mínimo, rodadas de revisão e anexo de escopo."],
       ["13", "Pedido de alteração de escopo", "Cobra o post a mais sem climão, com aditivo pronto."],
     ],
+    mockup: {
+      src: "/kit/kit-fechar.webp",
+      largura: 1600,
+      altura: 1600,
+      alt: "Duas páginas do contrato de prestação de serviços do kit, no Google Docs.",
+      legenda: "Contrato de prestação de serviços.",
+    },
   },
   {
     nome: "Entregar",
@@ -52,6 +78,13 @@ export const GRUPOS = [
       ["12", "Quadro de produção", "5 etapas, importa no Notion e monta no Trello em 5 minutos."],
       ["09", "Relatório mensal", "4 páginas que mostram resultado e o que muda no mês seguinte."],
     ],
+    mockup: {
+      src: "/kit/kit-entregar.webp",
+      largura: 1600,
+      altura: 1600,
+      alt: "Briefing do cliente e relatório mensal no Google Docs, e o calendário de conteúdo no Google Planilhas.",
+      legenda: "Briefing, relatório mensal e calendário de conteúdo.",
+    },
   },
   {
     nome: "Receber",
@@ -67,7 +100,7 @@ export const GRUPOS = [
       ["17", "Agente de IA de legendas", "Escreve no tom de cada cliente, no ChatGPT, no Claude ou no Gemini."],
     ],
   },
-] as const;
+];
 
 // A mesma conta da planilha 01 (aba "Seu custo"): imposto de 6% e margem de
 // 20% fixos aqui; na planilha a pessoa muda tudo.
@@ -114,7 +147,7 @@ export const GARANTIA = {
 export const PERGUNTAS = [
   {
     q: "Quando eu recebo?",
-    a: "Em até 24h após a confirmação do pagamento, no e-mail que você usar na compra. A contagem começa quando o pagamento é aprovado.",
+    a: "Na hora. Assim que o pagamento é aprovado, o kit abre na área de membros da Kiwify. Pix e cartão costumam aprovar em instantes.",
   },
   {
     q: "Não entendo de planilha. Consigo usar?",
