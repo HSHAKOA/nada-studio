@@ -2,10 +2,11 @@
 // aqui; a fonte é produtos/01-kit-agencia/landing/copy.md no repositório
 // produtos-nada-studio. Mudou lá, muda aqui.
 
-// Link do checkout da Kiwify. Vazio até o produto existir na Kiwify: enquanto
-// estiver vazio, os botões levam para a oferta da própria página (#oferta) em
-// vez de um link quebrado. Colar aqui o link do checkout, sem parâmetros.
-export const CHECKOUT_KIWIFY = "";
+// Link do checkout da Kiwify, sem parâmetros: todos os botões de compra usam
+// este link e completam com a UTM do anúncio no clique. Se ficar vazio, os
+// botões levam para a oferta da própria página (#oferta).
+// Sem pixel nesta página: o Purchase é disparado pela Kiwify no checkout.
+export const CHECKOUT_KIWIFY = "https://pay.kiwify.com.br/znvqqhB";
 
 export const KIT = {
   preco: "R$ 47",
