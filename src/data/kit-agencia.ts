@@ -2,16 +2,16 @@
 // aqui; a fonte é produtos/01-kit-agencia/landing/copy.md no repositório
 // produtos-nada-studio. Mudou lá, muda aqui.
 
-// Link do checkout da Kiwify, sem parâmetros: todos os botões de compra usam
+// Link do checkout da Ticto, sem parâmetros: todos os botões de compra usam
 // este link e completam com a UTM do anúncio no clique. Se ficar vazio, os
 // botões levam para a oferta da própria página (#oferta).
-// Sem pixel nesta página: o Purchase é disparado pela Kiwify no checkout.
-export const CHECKOUT_KIWIFY = "https://pay.kiwify.com.br/znvqqhB";
+// Sem pixel nesta página: o Purchase é disparado pela Ticto no checkout.
+export const CHECKOUT = "https://checkout.ticto.app/OB58C5C6D";
 
 export const KIT = {
   preco: "R$ 47",
   botao: "Quero o kit por R$ 47",
-  entrega: "Produto 100% digital. Acesso imediato pela área de membros da Kiwify.",
+  entrega: "Produto 100% digital. Acesso imediato pela área de membros da Ticto.",
 };
 
 // Prints dos arquivos do kit (exportados do Google Drive) montados em
@@ -31,8 +31,8 @@ export const DOBRA = {
 };
 
 export const PASSOS = [
-  { titulo: "Compra.", texto: "Pix ou cartão no checkout da Kiwify." },
-  { titulo: "Acessa.", texto: "Acesso imediato pela área de membros da Kiwify." },
+  { titulo: "Compra.", texto: "Pix ou cartão no checkout da Ticto." },
+  { titulo: "Acessa.", texto: "Acesso imediato pela área de membros da Ticto." },
   { titulo: "Usa.", texto: "Faz a sua cópia no Google Drive e usa no próximo orçamento." },
 ];
 
@@ -142,13 +142,13 @@ export const OFERTA = {
 
 export const GARANTIA = {
   titulo: "7 dias pra usar. Não serviu, devolvemos tudo.",
-  texto: "Pediu em até 7 dias da compra, a Kiwify devolve 100% do valor, sem pergunta.",
+  texto: "Pediu em até 7 dias da compra, a Ticto devolve 100% do valor, sem pergunta.",
 };
 
 export const PERGUNTAS = [
   {
     q: "Quando eu recebo?",
-    a: "Na hora. Assim que o pagamento é aprovado, o kit abre na área de membros da Kiwify. Pix e cartão costumam aprovar em instantes.",
+    a: "Na hora. Assim que o pagamento é aprovado, o kit abre na área de membros da Ticto. Pix e cartão costumam aprovar em instantes.",
   },
   {
     q: "Não entendo de planilha. Consigo usar?",
