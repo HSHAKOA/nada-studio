@@ -8,7 +8,13 @@ import { KIT } from "@/data/kit-agencia";
 // passou do botão da dobra e nenhum outro botão de compra está na tela; some
 // na oferta e na chamada final, que já têm o botão delas. Sem animação de
 // posição: só aparece e some (opacidade).
-export default function BarraCompra() {
+type Props = {
+  nome?: string;
+  preco?: string;
+  checkout?: string;
+};
+
+export default function BarraCompra({ nome = "Kit da agência pequena", preco = KIT.preco, checkout }: Props) {
   const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
@@ -43,10 +49,10 @@ export default function BarraCompra() {
     >
       <div className="flex items-center justify-between gap-4">
         <p className="leading-tight">
-          <span className="block text-[13px] text-black/60">Kit da agência pequena</span>
-          <span className="font-display text-2xl font-black tracking-[-0.02em]">{KIT.preco}</span>
+          <span className="block text-[13px] text-black/60">{nome}</span>
+          <span className="font-display text-2xl font-black tracking-[-0.02em]">{preco}</span>
         </p>
-        <BotaoCheckout texto="Quero o kit" marcar={false} className="min-h-12 shrink-0 px-6" />
+        <BotaoCheckout texto="Quero o kit" marcar={false} checkout={checkout} className="min-h-12 shrink-0 px-6" />
       </div>
     </div>
   );
