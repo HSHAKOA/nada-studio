@@ -24,8 +24,8 @@ import {
 // menu, sem WhatsApp fixo e sem link pra outra página (fora o rodapé legal).
 // Fora do sitemap e sem indexação enquanto o produto está em teste.
 //
-// Produto montado depois da 1ª venda: a página promete entrega em até 24 h,
-// nunca acesso na hora. Sem foto: a amostra do cardápio é desenhada em HTML.
+// Produto pronto antes da 1ª venda: acesso na hora pela área de membros da
+// Ticto. Sem foto: a amostra do cardápio é desenhada em HTML.
 // O vermelho é só do selo de Natal e da amostra; dobra, oferta e chamada final
 // não animam (áreas de decisão).
 export const metadata: Metadata = {
