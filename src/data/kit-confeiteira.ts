@@ -12,7 +12,7 @@ export const KIT = {
   nome: "Kit encomendas de Natal",
   preco: "R$ 27",
   botao: "Quero o kit por R$ 27",
-  entrega: "Produto 100% digital. Você recebe no e-mail da compra em até 24 horas.",
+  entrega: "Produto 100% digital. Acesso na hora, na área de membros, assim que o pagamento é aprovado.",
 };
 
 export const DOBRA = {
@@ -38,7 +38,7 @@ export const AMOSTRA = {
 
 export const PASSOS = [
   { titulo: "Compra.", texto: "Pix ou cartão no checkout da Ticto." },
-  { titulo: "Recebe.", texto: "O kit chega no e-mail da compra em até 24 horas." },
+  { titulo: "Recebe.", texto: "O acesso chega no e-mail da compra assim que o pagamento é aprovado." },
   { titulo: "Abre as encomendas.", texto: "Troca os preços no Canva, manda no WhatsApp e no Instagram." },
 ];
 
@@ -95,7 +95,7 @@ export const OFERTA = {
   titulo: "Tudo por R$ 27.",
   inclui: [
     "Cardápio de Natal editável no Canva grátis",
-    "Planilha de preço de Natal no Google Planilhas, com download em Excel",
+    "Planilha de preço de Natal em Excel, que abre também no Google Planilhas",
     "Mensagens prontas e calendário de encomendas até 24/12",
     "Garantia de 7 dias",
   ],
@@ -110,7 +110,7 @@ export const GARANTIA = {
 export const PERGUNTAS = [
   {
     q: "Quando eu recebo?",
-    a: "Em até 24 horas depois do pagamento aprovado, no e-mail que você usou na compra. Pix e cartão costumam aprovar em instantes.",
+    a: "Na hora. Assim que o pagamento é aprovado, o acesso à área de membros chega no e-mail que você usou na compra. Pix e cartão costumam aprovar em instantes.",
   },
   {
     q: "Preciso pagar o Canva?",
