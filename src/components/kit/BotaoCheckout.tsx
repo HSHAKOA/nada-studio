@@ -6,8 +6,8 @@ import { CHECKOUT, KIT } from "@/data/kit-agencia";
 // fbclid da Meta. Quem chega com eles na página leva junto pro checkout.
 const REPASSAR = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck", "fbclid"];
 
-function urlDoCheckout(): string {
-  const url = new URL(CHECKOUT);
+function urlDoCheckout(checkout: string): string {
+  const url = new URL(checkout);
   const daPagina = new URLSearchParams(window.location.search);
   for (const nome of REPASSAR) {
     const valor = daPagina.get(nome);
@@ -22,18 +22,20 @@ type Props = {
   // Botão da própria página: conta pra barra fixa do celular saber que já
   // tem um botão de compra na tela. A barra passa false no dela.
   marcar?: boolean;
+  // Outra página de venda passa o checkout dela. Sem isso, vale o do kit da agência.
+  checkout?: string;
 };
 
 // Link comum: funciona sem JavaScript. O clique só completa o endereço com os
 // parâmetros do anúncio. Sem checkout configurado, leva pra oferta da página.
-export default function BotaoCheckout({ className = "", texto = KIT.botao, marcar = true }: Props) {
-  const destino = CHECKOUT || "#oferta";
+export default function BotaoCheckout({ className = "", texto = KIT.botao, marcar = true, checkout = CHECKOUT }: Props) {
+  const destino = checkout || "#oferta";
   return (
     <a
       href={destino}
       data-cta={marcar ? "" : undefined}
       onClick={(e) => {
-        if (CHECKOUT) e.currentTarget.href = urlDoCheckout();
+        if (checkout) e.currentTarget.href = urlDoCheckout(checkout);
       }}
       className={`btn btn-primary min-h-14 px-9 text-base whitespace-normal text-balance ${className}`}
     >

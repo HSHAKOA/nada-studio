@@ -5,12 +5,14 @@ import { PERGUNTAS } from "@/data/kit-agencia";
 
 // O mesmo acordeão do FAQ do site (classes faq-*), com as perguntas do kit.
 // As respostas ficam no HTML mesmo fechadas.
-export default function PerguntasKit() {
+type Pergunta = { q: string; a: string };
+
+export default function PerguntasKit({ perguntas = PERGUNTAS }: { perguntas?: Pergunta[] }) {
   const [aberta, setAberta] = useState<number | null>(0);
 
   return (
     <div className="mt-14 divide-y divide-black/10 border-y border-black/10">
-      {PERGUNTAS.map((item, i) => {
+      {perguntas.map((item, i) => {
         const estaAberta = aberta === i;
         const respostaId = `kit-resposta-${i}`;
         return (
