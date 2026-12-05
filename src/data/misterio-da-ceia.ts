@@ -50,9 +50,9 @@ export const PASSOS = [
 export const VIDEO = {
   titulo: "Veja como a brincadeira funciona",
   descricao:
-    "Um minuto, sem som: os arquivos, a impressão, as rodadas e a ficha de acusação. Assistir é opcional.",
+    "Um minuto, com narração e legendas: os arquivos, a impressão, as rodadas e a ficha de acusação. Assistir é opcional.",
   transcricao:
-    "O vídeo mostra, em ordem: o título “Um presente sumiu. Quem escondeu?”; a capa do kit e as cinco fichas de personagem; os passos baixar, imprimir e separar; o anfitrião que conduz e conhece a solução, com o grupo que investiga; as rodadas de pistas, a comparação de versões e a ficha de acusação; e a lista dos seis arquivos.",
+    "A narração explica o jogo, a preparação e o que vem no kit, sem contar a solução. O vídeo mostra, em ordem: o título “Um presente sumiu. Quem escondeu?”; a capa do kit e as cinco fichas de personagem; os passos baixar, imprimir e separar; o anfitrião que conduz e conhece a solução, com o grupo que investiga; as rodadas de pistas, a comparação de versões e a ficha de acusação; e a lista dos seis arquivos.",
 };
 
 // Prévias reais, exportadas dos PDFs finais e conferidas uma a uma: nenhuma
