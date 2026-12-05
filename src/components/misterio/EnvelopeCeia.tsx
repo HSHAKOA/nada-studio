@@ -120,9 +120,10 @@ function Cena({ u, cartas }: { u: number; cartas: [Carta, Carta, Carta] }) {
             transform: `translateZ(${abaNaFrente ? 14 : 1}px) scaleY(${cosAba})`,
             filter: `brightness(${0.78 + 0.22 * Math.abs(cosAba)})`,
             clipPath: "polygon(0 0,100% 0,50% 100%)",
+            // frente: papel verde do envelope; verso (aba aberta): forro com riscas douradas
             background: abaNaFrente
               ? "linear-gradient(170deg,#2b6252,#1c4b3e 70%,#163f34)"
-              : "linear-gradient(10deg,#3a7462,#295c4d)",
+              : "repeating-linear-gradient(135deg,rgba(190,154,86,.22) 0 2px,transparent 2px 14px),linear-gradient(10deg,#e9dcc0,#d8c7a3)",
           }}
         >
           <div style={grao(0.18)} />
@@ -144,7 +145,8 @@ function Cena({ u, cartas }: { u: number; cartas: [Carta, Carta, Carta] }) {
                 background: CREME,
                 borderRadius: 3,
                 overflow: "hidden",
-                boxShadow: "6px 10px 18px rgba(0,0,0,.28), 0 0 0 1px #d7cab6",
+                // borda em degraus dá espessura de papel grosso
+                boxShadow: "1px 1px 0 #ece2cf, 2px 2px 0 #e1d5bf, 3px 3px 0 #d3c5ab, 8px 12px 20px rgba(0,0,0,.28), 0 0 0 1px #d7cab6",
                 transform: `translateZ(${lado === 0 ? 8 : lado < 0 ? 4 : 6}px) rotateZ(${lado * 9 * r}deg)`,
               }}
             >

@@ -1,4 +1,4 @@
-// Página de venda do Mistério da Ceia — O Presente Desaparecido (/misterio-da-ceia).
+// Página de venda do Mistério da Ceia: O Presente Desaparecido (/misterio-da-ceia).
 // Todo o texto mora aqui; a fonte é produtos/12-misterio-da-ceia/landing/copy.md
 // no repositório produtos-nada-studio. Mudou lá, muda aqui.
 //
@@ -14,11 +14,12 @@ export const CHECKOUT = "https://checkout.ticto.app/OF2912510";
 
 export const JOGO = {
   nome: "Mistério da Ceia",
-  nomeCompleto: "Mistério da Ceia — O Presente Desaparecido",
+  nomeCompleto: "Mistério da Ceia: O Presente Desaparecido",
   preco: "R$ 37",
-  rotuloPreco: "à vista, pagamento único. Pix ou cartão.",
-  botao: "Quero preparar essa investigação",
-  apoio: "Jogo digital em PDF para imprimir. Nenhum produto físico é enviado.",
+  rotuloPreco: "à vista no Pix ou no cartão. No cartão, dá para parcelar com juros.",
+  botao: "Quero o Mistério da Ceia",
+  botaoCurto: "Quero o jogo",
+  apoio: "É um PDF para imprimir em casa. Nada chega pelo correio.",
   entrega: "O acesso aos arquivos chega no e-mail da compra assim que o pagamento é aprovado.",
 };
 
@@ -26,31 +27,31 @@ export const DOBRA = {
   etiqueta: "Um jogo para a sua ceia",
   titulo: "Um presente sumiu. Quem escondeu?",
   descricao:
-    "Transforme a ceia em uma investigação de faz de conta. Mistério da Ceia — O Presente Desaparecido traz personagens, pistas e uma revelação final em arquivos PDF para imprimir e jogar em casa.",
-  requisitos: ["6 a 8 pessoas", "12+ sugerido", "3 rodadas", "9 pistas"],
+    "Um jogo de investigação para a ceia. Uma pessoa conduz, cinco viram personagens e, no fim, todo mundo descobre quem foi.",
+  requisitos: ["PDF para imprimir", "6 a 8 pessoas", "1 pessoa conduz", "12+ sugerido"],
 };
 
 export const PASSOS = [
   {
-    titulo: "Receba os arquivos",
+    titulo: "Baixe os arquivos",
     texto: "Depois do pagamento, você entra na área de membros e baixa os seis PDFs, um por um ou todos num ZIP.",
   },
   {
-    titulo: "Prepare as pistas",
+    titulo: "Imprima e separe",
     texto:
-      "Quem vai conduzir imprime em A4 comum, só na frente da folha, colorido ou preto e branco. Recorta as pistas e separa por rodada. Envelopes de casa são opcionais.",
+      "Quem vai conduzir imprime em A4 comum, só na frente da folha, colorido ou preto e branco. Depois recorta as pistas e separa por rodada. Envelope é opcional.",
   },
   {
-    titulo: "Reúna o grupo e comece",
+    titulo: "Reúna o grupo",
     texto:
-      "Cada jogador recebe a ficha do seu personagem. Em três rodadas, o anfitrião entrega as pistas, o grupo compara as versões e, no fim, cada um registra a sua acusação.",
+      "Cinco pessoas recebem uma ficha de personagem, até duas entram como investigadoras e o anfitrião conduz. São três rodadas de pistas. No fim, cada um entrega a sua acusação.",
   },
 ];
 
 export const VIDEO = {
-  titulo: "Veja como a brincadeira funciona",
+  titulo: "Veja como funciona",
   descricao:
-    "Um minuto, com narração e legendas: os arquivos, a impressão, as rodadas e a ficha de acusação. Assistir é opcional.",
+    "Um minuto, com narração: os arquivos, a impressão, as rodadas e a ficha de acusação. Não precisa assistir para comprar.",
   transcricao:
     "A narração explica o jogo, a preparação e o que vem no kit, sem contar a solução. O vídeo mostra, em ordem: o título “Um presente sumiu. Quem escondeu?”; a capa do kit e as cinco fichas de personagem; os passos baixar, imprimir e separar; o anfitrião que conduz e conhece a solução, com o grupo que investiga; as rodadas de pistas, a comparação de versões e a ficha de acusação; e a lista dos seis arquivos.",
 };
@@ -92,6 +93,7 @@ type Arquivo = {
   numero: string;
   nome: string;
   funcao: string;
+  paginas: string;
   quem: string;
   miniatura?: string;
 };
@@ -102,40 +104,46 @@ export const ARQUIVOS: Arquivo[] = [
   {
     numero: "01",
     nome: "Comece aqui",
-    funcao: "Explica o jogo, a impressão e a preparação. 6 páginas.",
+    funcao: "Explica o jogo, a impressão e a preparação.",
+    paginas: "6 páginas",
     quem: "Pode ser lido por todos",
     miniatura: "/misterio/capa.webp",
   },
   {
     numero: "02",
     nome: "Guia do anfitrião",
-    funcao: "Ordem das rodadas, quando entregar cada pista e como conduzir. 5 páginas.",
+    funcao: "A ordem das rodadas, quando entregar cada pista e como conduzir a mesa.",
+    paginas: "5 páginas",
     quem: "Só quem conduz",
   },
   {
     numero: "03",
     nome: "Personagens",
-    funcao: "Cinco fichas, cada uma com a parte que se lê em voz alta e a parte que fica em segredo. 6 páginas.",
+    funcao: "Cinco fichas. Cada uma tem uma parte que se lê em voz alta e outra que fica em segredo.",
+    paginas: "6 páginas",
     quem: "Cada jogador lê só a sua",
     miniatura: "/misterio/miniatura-03.webp",
   },
   {
     numero: "04",
     nome: "Pistas e votação",
-    funcao: "Nove pistas em três rodadas, linha do tempo e fichas de acusação. 13 páginas.",
+    funcao: "As nove pistas das três rodadas, a linha do tempo e as fichas de acusação.",
+    paginas: "13 páginas",
     quem: "O anfitrião entrega aos poucos",
     miniatura: "/misterio/miniatura-04.webp",
   },
   {
     numero: "05",
     nome: "Solução",
-    funcao: "A resposta, num arquivo separado, para abrir só no final. 3 páginas.",
+    funcao: "Quem conduz lê antes da partida, para se preparar. O grupo só fica sabendo na revelação final.",
+    paginas: "3 páginas",
     quem: "Só quem conduz",
   },
   {
     numero: "06",
     nome: "Impressão econômica",
-    funcao: "Todo o jogo em preto e branco, dividido em blocos para separar antes de mostrar ao grupo. 34 páginas.",
+    funcao: "O jogo inteiro em preto e branco, dividido em blocos para separar antes de mostrar ao grupo.",
+    paginas: "34 páginas",
     quem: "Alternativa de impressão",
     miniatura: "/misterio/miniatura-06.webp",
   },
@@ -145,8 +153,8 @@ export const PREPARO = {
   grupo: [
     "De 6 a 8 pessoas ao todo: 1 anfitrião, 5 personagens e até 2 investigadores.",
     "Idade sugerida: a partir de 12 anos.",
-    "O anfitrião conduz a partida e conhece a solução antes de começar. Ele não disputa a resposta.",
-    "Não precisa ter jogado jogo de mistério antes: o Comece aqui e o guia explicam cada passo.",
+    "O anfitrião conduz a partida e conhece a solução antes de começar, por isso não disputa a resposta.",
+    "Ninguém precisa ter jogado nada parecido. O Comece aqui e o guia explicam cada passo.",
   ],
   material: [
     "Impressora com papel A4 comum, só a frente da folha.",
@@ -160,8 +168,8 @@ export const OFERTA = {
   titulo: "O jogo completo por R$ 37.",
   inclui: [
     "Seis arquivos PDF: Comece aqui, Guia do anfitrião, Personagens, Pistas e votação, Solução e Impressão econômica",
-    "Todos os PDFs também num único ZIP",
-    "Acesso na área de membros da Ticto",
+    "Os seis PDFs também num único ZIP",
+    "Acesso pela área de membros da Ticto",
     "Reembolso em até 7 dias pela Ticto",
   ],
 };
@@ -169,7 +177,7 @@ export const OFERTA = {
 export const PERGUNTAS = [
   {
     q: "Como eu recebo o jogo?",
-    a: "Assim que o pagamento é aprovado, o acesso à área de membros chega no e-mail da compra. Lá estão os seis PDFs e o ZIP com todos eles. Pix e cartão costumam aprovar em instantes.",
+    a: "Assim que o pagamento é aprovado, o acesso à área de membros chega no e-mail da compra. Lá estão os seis PDFs e o ZIP com todos eles.",
   },
   {
     q: "Chega alguma coisa pelo correio?",
@@ -188,12 +196,12 @@ export const PERGUNTAS = [
     a: "Uma pessoa do grupo faz o papel de anfitrião. Ela lê o guia e a solução antes, prepara as pistas e entrega cada rodada na hora certa. Por isso não disputa a resposta.",
   },
   {
-    q: "Nunca jogamos nada parecido. Dá conta?",
-    a: "Dá. O arquivo Comece aqui explica o jogo em três passos, e o guia do anfitrião diz o que fazer em cada rodada.",
+    q: "Dá para jogar sem experiência?",
+    a: "Dá. O Comece aqui explica o jogo em três passos, e o guia do anfitrião diz o que fazer em cada rodada.",
   },
   {
     q: "Quanto tempo dura uma partida?",
-    a: "Depende do grupo: de quanto se conversa entre uma rodada e outra. São três rodadas com três pistas cada, e a revelação no final.",
+    a: "Depende de quanto o grupo conversa entre uma rodada e outra. São três rodadas com três pistas cada, e a revelação no final.",
   },
   {
     q: "Tem versão para gastar menos tinta?",
@@ -201,7 +209,7 @@ export const PERGUNTAS = [
   },
   {
     q: "Posso jogar de novo ou passar para outras famílias?",
-    a: "Depois da partida, o mesmo grupo já sabe a solução, mas os arquivos podem ser usados com outro grupo. O uso é pessoal e doméstico: o kit não inclui licença de revenda, personalização ou evento comercial.",
+    a: "Quem já jogou sabe a solução, mas os arquivos servem para outro grupo. O uso é pessoal e doméstico: o kit não inclui licença de revenda, personalização ou evento comercial.",
   },
   {
     q: "E se eu não gostar?",
@@ -210,5 +218,5 @@ export const PERGUNTAS = [
 ];
 
 export const FECHO = {
-  titulo: "Separe as pistas. Chame o grupo. Comece o mistério.",
+  titulo: "Na sua ceia, alguém sabe onde está o presente.",
 };

@@ -12,9 +12,11 @@ type Props = {
   nome?: string;
   preco?: string;
   checkout?: string;
+  texto?: string;
+  classeBotao?: string;
 };
 
-export default function BarraCompra({ nome = "Kit da agência pequena", preco = KIT.preco, checkout }: Props) {
+export default function BarraCompra({ nome = "Kit da agência pequena", preco = KIT.preco, checkout, texto = "Quero o kit", classeBotao = "" }: Props) {
   const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export default function BarraCompra({ nome = "Kit da agência pequena", preco = 
           <span className="block text-[13px] text-black/60">{nome}</span>
           <span className="font-display text-2xl font-black tracking-[-0.02em]">{preco}</span>
         </p>
-        <BotaoCheckout texto="Quero o kit" marcar={false} checkout={checkout} className="min-h-12 shrink-0 px-6" />
+        <BotaoCheckout texto={texto} marcar={false} checkout={checkout} className={`min-h-12 shrink-0 px-6 ${classeBotao}`} />
       </div>
     </div>
   );
