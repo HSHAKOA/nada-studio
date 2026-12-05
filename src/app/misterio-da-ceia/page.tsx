@@ -142,7 +142,7 @@ export default function MisterioDaCeiaPage() {
           </div>
         </section>
 
-        {/* 3. Vídeo: opcional, sem som, só toca no clique. */}
+        {/* 3. Vídeo: opcional, com narração e legendas, só toca no clique. */}
         <section className="section pt-0">
           <div className="wrap" data-entra="fade">
             <SectionMarker label="Demonstração" number="003" estatico />
@@ -159,7 +159,9 @@ export default function MisterioDaCeiaPage() {
                 playsInline
                 preload="none"
                 aria-describedby="video-transcricao"
-              />
+              >
+                <track kind="captions" src="/misterio/como-funciona.vtt" srcLang="pt-BR" label="Português" default />
+              </video>
             </div>
             <details className="mt-4 text-[15px] text-black/65">
               <summary className="inline-flex min-h-11 cursor-pointer items-center">O que aparece no vídeo</summary>
