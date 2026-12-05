@@ -120,8 +120,8 @@ export const CALCULADORA = {
 } as const;
 
 export const ORIGEM = {
-  titulo: "Feito a partir do que a gente usa com cliente.",
-  texto: "Ainda não temos depoimento de quem comprou o kit, e não vamos inventar um. O que dá pra mostrar é de onde cada peça veio:",
+  titulo: "Não nasceu em teoria. Nasceu fechando contrato.",
+  texto: "Em vez de modelo genérico de internet, você pega a estrutura exata que a NADA Studio usa pra orçar, fechar e entregar projeto com cliente real:",
   itens: [
     "A proposta completa segue a estrutura das propostas que a NADA Studio manda pra cliente: pedido do cliente, diagnóstico, plano, prazo e investimento.",
     "O contrato usa as cláusulas do modelo que a gente assina: escopo fechado, rodadas de revisão, pausa por atraso de pagamento e saída com aviso.",
