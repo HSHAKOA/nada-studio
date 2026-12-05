@@ -7,6 +7,9 @@ import BarraCompra from "@/components/kit/BarraCompra";
 import BotaoCheckout from "@/components/kit/BotaoCheckout";
 import PerguntasKit from "@/components/kit/PerguntasKit";
 import EnvelopeCeia from "@/components/misterio/EnvelopeCeia";
+import NeveCeia from "@/components/misterio/NeveCeia";
+import PreviasCeia from "@/components/misterio/PreviasCeia";
+import { SantaHatLogo } from "@/components/ui/santa-hat-logo";
 import {
   ARQUIVOS,
   CHECKOUT,
@@ -27,11 +30,16 @@ import {
 //
 // Exceção ao P&B do site, pedida no briefing do produto: a paleta da campanha
 // (papel, pinheiro, vinho, dourado) fica só nesta página, nas constantes abaixo,
-// como o vermelho do /kit-confeiteira. Dobra, oferta e chamada final não animam;
-// o único movimento é o envelope.
+// como o vermelho do /kit-confeiteira.
+//
+// Movimento de Natal pedido pelo dono do site (05/12/2026), exceção registrada:
+// envelope 3D na dobra, flocos dourados atrás da dobra, estrelas que piscam no
+// cabeçalho, neve e o gorro caindo no logo da chamada final. Título, preço e
+// botões nunca se movem, e a caixa da oferta fica parada. Tudo some com
+// movimento reduzido (NeveCeia e .brilha dependem da classe `motion`).
 export const metadata: Metadata = {
   ...metadadosDePagina({
-    titulo: "Mistério da Ceia — O Presente Desaparecido",
+    titulo: "Mistério da Ceia: O Presente Desaparecido",
     descricao:
       "Jogo de investigação de Natal em PDF para imprimir e jogar em casa. De 6 a 8 pessoas, com personagens, nove pistas em três rodadas e a revelação final.",
     caminho: "/misterio-da-ceia",
@@ -47,7 +55,7 @@ const DOURADO = "#BE9A56";
 const CREME = "#FFFDF8";
 
 // Botão de compra em vinho (contraste 7,6:1 com o branco).
-const BOTAO_VINHO = "[--btn-bg:#9C2638] [--btn-borda:#9C2638] [--btn-fill:#181818] [--btn-fill-fg:#fff]";
+const BOTAO_VINHO = "whitespace-nowrap [--btn-fg:#fff] [--btn-bg:#9C2638] [--btn-borda:#9C2638] [--btn-fill:#181818] [--btn-fill-fg:#fff]";
 
 const SUPORTE = buildWhatsAppLink("Oi! Comprei (ou vou comprar) o Mistério da Ceia e tenho uma dúvida.");
 
@@ -65,9 +73,9 @@ function Preco({ escuro = false }: { escuro?: boolean }) {
   );
 }
 
-function Estrela({ cor = DOURADO, tamanho = 14 }: { cor?: string; tamanho?: number }) {
+function Estrela({ cor = DOURADO, tamanho = 14, className = "" }: { cor?: string; tamanho?: number; className?: string }) {
   return (
-    <svg width={tamanho} height={tamanho} viewBox="0 0 100 100" aria-hidden="true" className="inline-block shrink-0">
+    <svg width={tamanho} height={tamanho} viewBox="0 0 100 100" aria-hidden="true" className={`inline-block shrink-0 ${className}`}>
       <path d="M50 0 59 34 85 15 66 41 100 50 66 59 85 85 59 66 50 100 41 66 15 85 34 59 0 50 34 41 15 15 41 34Z" fill={cor} />
     </svg>
   );
@@ -79,15 +87,16 @@ export default function MisterioDaCeiaPage() {
       <header className="wrap flex h-16 items-center justify-between">
         <NadaWordmark className="w-[96px]" />
         <span className="flex items-center gap-1.5" aria-hidden>
-          <Estrela />
-          <Estrela tamanho={10} />
+          <Estrela className="brilha" />
+          <Estrela tamanho={10} className="brilha" />
         </span>
       </header>
 
       <main>
         {/* 1. Dobra: título, preço e botão na primeira pintura; o envelope é o único movimento. */}
-        <section className="wrap pt-6 pb-[clamp(64px,10vw,150px)] md:pt-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8">
-          <div className="lg:col-span-7">
+        <section className="wrap relative pt-6 pb-[clamp(64px,10vw,150px)] md:pt-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8">
+          <NeveCeia tipo="cristal" cor={DOURADO} densidade={1.6} />
+          <div className="relative lg:col-span-7">
             <p
               className="inline-block px-3 py-1 text-[13px] font-bold uppercase tracking-[0.14em] text-white"
               style={{ backgroundColor: PINHEIRO }}
@@ -116,7 +125,7 @@ export default function MisterioDaCeiaPage() {
               {JOGO.apoio}
             </p>
           </div>
-          <div className="mt-12 lg:col-span-5 lg:mt-0">
+          <div className="relative mt-12 lg:col-span-5 lg:mt-0">
             <EnvelopeCeia cartas={CARTAS} />
           </div>
         </section>
@@ -125,7 +134,7 @@ export default function MisterioDaCeiaPage() {
         <section className="section section-encosta border-t border-black/10">
           <div className="wrap" data-entra="fade">
             <SectionMarker label="Como funciona" number="002" estatico />
-            <h2 className="max-w-2xl text-[clamp(32px,4.2vw,52px)]">Imprima as pistas. Reúna o grupo. Comece o mistério.</h2>
+            <h2 className="max-w-2xl text-[clamp(32px,4.2vw,52px)]">Do PDF à mesa da ceia em três passos.</h2>
             <ol className="regua-topo mt-12 grid md:grid-cols-3 md:divide-x md:divide-black/15">
               {PASSOS.map((passo, i) => (
                 <li key={passo.titulo} className="regua py-8 md:px-6 md:first:pl-0 md:last:pr-0 md:after:hidden">
@@ -142,7 +151,7 @@ export default function MisterioDaCeiaPage() {
           </div>
         </section>
 
-        {/* 3. Vídeo: opcional, com narração e legendas, só toca no clique. */}
+        {/* 3. Vídeo: opcional, com narração, só toca no clique. A legenda fica desligada; liga no botão CC. */}
         <section className="section pt-0">
           <div className="wrap" data-entra="fade">
             <SectionMarker label="Demonstração" number="003" estatico />
@@ -151,7 +160,7 @@ export default function MisterioDaCeiaPage() {
             <div className="mt-10 overflow-hidden" style={{ backgroundColor: PINHEIRO, aspectRatio: "16 / 9" }}>
               <video
                 className="h-full w-full"
-                src="/misterio/como-funciona.mp4"
+                src="/misterio/como-funciona-narrado-v2.mp4"
                 poster="/misterio/como-funciona-poster.webp"
                 width={1280}
                 height={720}
@@ -160,7 +169,7 @@ export default function MisterioDaCeiaPage() {
                 preload="none"
                 aria-describedby="video-transcricao"
               >
-                <track kind="captions" src="/misterio/como-funciona.vtt" srcLang="pt-BR" label="Português" default />
+                <track kind="captions" src="/misterio/como-funciona-narrado-v2.vtt" srcLang="pt-BR" label="Português" />
               </video>
             </div>
             <details className="mt-4 text-[15px] text-black/65">
@@ -178,21 +187,9 @@ export default function MisterioDaCeiaPage() {
             <SectionMarker label="Prévia" number="004" estatico />
             <h2 className="max-w-3xl text-[clamp(32px,4.2vw,52px)]">Páginas de verdade do jogo.</h2>
             <p className="prose-measure mt-4 text-[17px] text-black/70">
-              Só o que pode ser visto por todos. A solução, a parte secreta das fichas e o guia do anfitrião ficam de fora.
+              Só o que pode ser visto por todos. A solução, a parte secreta das fichas e o guia do anfitrião ficam de fora. Toque numa página para ver maior.
             </p>
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {PREVIAS.map((p) => (
-                <li key={p.src}>
-                  <figure>
-                    <div className="flex aspect-[4/5] items-center justify-center p-4" style={{ backgroundColor: CREME, boxShadow: "0 0 0 1px #e4d9c6" }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- export estático, imagem já otimizada em webp */}
-                      <img src={p.src} alt={p.alt} width={p.largura} height={p.altura} loading="lazy" className="max-h-full w-auto object-contain" />
-                    </div>
-                    <figcaption className="mt-3 text-[14px] text-black/60">{p.legenda}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <PreviasCeia previas={PREVIAS} fundo={CREME} />
           </div>
         </section>
 
@@ -220,6 +217,7 @@ export default function MisterioDaCeiaPage() {
                     <p className="text-[13px] tabular-nums text-black/45">{a.numero}</p>
                     <p className="mt-1 font-display text-[clamp(20px,2.2vw,28px)] font-bold leading-[1.1] tracking-[-0.02em]">{a.nome}</p>
                     <p className="mt-2 text-[16px] text-black/70">{a.funcao}</p>
+                    <p className="mt-1 text-[14px] tabular-nums text-black/50">{a.paginas}</p>
                     <p className="mt-3 text-[14px] font-medium md:hidden" style={{ color: a.quem.startsWith("Só") ? VINHO : PINHEIRO }}>
                       {a.quem}
                     </p>
@@ -312,13 +310,23 @@ export default function MisterioDaCeiaPage() {
         </section>
 
         {/* 9. Chamada final */}
-        <section className="section text-white" style={{ backgroundColor: PINHEIRO }}>
-          <div className="wrap text-center" data-escuro>
-            <p className="flex justify-center gap-2" aria-hidden>
-              <Estrela tamanho={18} />
-              <Estrela tamanho={12} />
-              <Estrela tamanho={18} />
-            </p>
+        <section className="section relative overflow-hidden text-white" style={{ backgroundColor: PINHEIRO }}>
+          <NeveCeia cor="#F7F2E9" densidade={5} />
+          <div className="wrap relative text-center" data-escuro>
+            <div className="mx-auto h-[170px] w-full max-w-[340px] md:h-[210px] md:max-w-[420px]">
+              <SantaHatLogo
+                src="/misterio/nada-creme-v1.png"
+                hat="/misterio/gorro-noel-v1.png"
+                alt="Logo da NADA Studio com um gorro de Papai Noel"
+                actionLabel="Jogar o gorro para cima"
+                logoSize={0.5}
+                logoBase={0.86}
+                hatAnchor={[0.42, 0.93]}
+                snow={0}
+                ground={false}
+                glint
+              />
+            </div>
             <h2 className="mx-auto mt-6 max-w-4xl text-[clamp(40px,7vw,96px)] font-black leading-[0.98] tracking-[-0.04em] text-white">
               {FECHO.titulo}
             </h2>
@@ -347,7 +355,7 @@ export default function MisterioDaCeiaPage() {
         </span>
       </footer>
 
-      <BarraCompra nome={JOGO.nomeCompleto} preco={JOGO.preco} checkout={CHECKOUT} />
+      <BarraCompra nome={JOGO.nome} preco={JOGO.preco} checkout={CHECKOUT} texto={JOGO.botaoCurto} classeBotao={BOTAO_VINHO} />
     </div>
   );
 }
