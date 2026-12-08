@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { ViewTransition } from "react";
-import { Archivo } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -13,10 +12,13 @@ import { faqItems } from "@/data/content";
 // peso regular, e os títulos em 700/900 mudavam de quebra quando a fonte
 // chegava (CLS de 0,15 na página de IA no 4G lento). A reserva tem um ajuste
 // por peso, medido nos textos do site.
-const archivo = Archivo({
+// Archivo servida do próprio repo (src/app/fonts), como a Inter: o build da
+// Cloudflare falhava ao baixar a fonte do Google no Turbopack. Arquivo variável
+// recortado em latin, pesos 600 a 900, largura 100, licença OFL ao lado.
+const archivo = localFont({
+  src: [{ path: "./fonts/archivo-latin.woff2", weight: "600 900", style: "normal" }],
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["600", "700", "900"],
+  display: "swap",
   adjustFontFallback: false,
   fallback: ["Archivo Reserva"],
 });
