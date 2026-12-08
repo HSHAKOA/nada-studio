@@ -81,16 +81,6 @@ export const CALCULADORA = {
   nota: "Com 15% a mais pra gás, luz e perda. Na planilha do kit entram também a sua hora e a taxa da maquininha.",
 } as const;
 
-export const ORIGEM = {
-  titulo: "Como o kit é feito.",
-  texto: "Ainda não temos depoimento de quem comprou o kit, e não vamos inventar um. O que dá pra dizer é como ele é feito:",
-  itens: [
-    "A planilha faz a conta inteira: ingrediente, embalagem, gastos da cozinha e lucro. Nada de multiplicar o custo por três no chute.",
-    "O cardápio é editável no Canva gratuito, pelo celular. Não precisa saber design.",
-    "Os itens são os que mais saem no Natal: panetone, chocotone, pavê e cesta. Você troca e acrescenta os seus.",
-  ],
-};
-
 export const OFERTA = {
   titulo: "Tudo por R$ 27.",
   inclui: [
