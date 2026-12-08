@@ -3,6 +3,8 @@ import { metadadosDePagina } from "@/lib/metadados";
 import NadaWordmark from "@/components/NadaWordmark";
 import SectionMarker from "@/components/SectionMarker";
 import BarraCompra from "@/components/kit/BarraCompra";
+import SelosCompra from "@/components/kit/SelosCompra";
+import DiasNatal from "@/components/kit/DiasNatal";
 import BotaoCheckout from "@/components/kit/BotaoCheckout";
 import CalculadoraPreco from "@/components/kit/CalculadoraPreco";
 import PerguntasKit from "@/components/kit/PerguntasKit";
@@ -49,14 +51,6 @@ function Preco({ escuro = false }: { escuro?: boolean }) {
   );
 }
 
-function Entrega({ escuro = false, extra = "" }: { escuro?: boolean; extra?: string }) {
-  return (
-    <p className={`mt-4 text-[15px] ${escuro ? "text-white/65" : "text-black/65"}`}>
-      {KIT.entrega}
-      {extra && ` ${extra}`}
-    </p>
-  );
-}
 
 function Print({ img, className = "" }: { img: typeof PRINTS.cardapio; className?: string }) {
   return (
@@ -109,7 +103,8 @@ export default function KitConfeiteiraPage() {
               <Preco />
               <BotaoCheckout checkout={CHECKOUT} texto={KIT.botao} />
             </div>
-            <Entrega />
+            <SelosCompra />
+            <DiasNatal depois="Quem abre as encomendas antes pega os pedidos." cor={VERMELHO} />
           </div>
           <div className="mt-8 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center">
             <PrintsKit />
@@ -185,7 +180,7 @@ export default function KitConfeiteiraPage() {
                 <Preco />
                 <p className="mt-2 text-[15px] text-black/60">{OFERTA.rotuloPreco}</p>
                 <BotaoCheckout checkout={CHECKOUT} texto={KIT.botao} className="mt-8 w-full" />
-                <Entrega />
+                <SelosCompra />
               </div>
             </div>
           </div>
@@ -223,7 +218,7 @@ export default function KitConfeiteiraPage() {
               <BotaoCheckout checkout={CHECKOUT} texto={KIT.botao} />
             </div>
             <div className="mx-auto max-w-xl">
-              <Entrega escuro extra="Garantia de 7 dias." />
+              <SelosCompra escuro centro />
             </div>
           </div>
         </section>

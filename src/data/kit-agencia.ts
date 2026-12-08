@@ -160,15 +160,11 @@ export const PERGUNTAS = [
   },
   {
     q: "O contrato vale juridicamente?",
-    a: "É um modelo bem completo, mas não substitui um advogado. A gente recomenda revisar com um profissional antes de usar.",
+    a: "É o modelo de contrato que a NADA Studio assina com cliente, com escopo fechado, rodadas de revisão e pausa por atraso de pagamento. Como todo contrato, vale passar por um advogado antes de usar.",
   },
   {
     q: "Serve pra quem está começando?",
     a: "Serve. A tabela de preço foi feita justamente pra quem ainda cobra no chute.",
-  },
-  {
-    q: "Por que esse preço?",
-    a: "São modelos que a gente já usava. Organizar e reescrever deu trabalho, mas não foi do zero, e o preço reflete isso.",
   },
 ];
 

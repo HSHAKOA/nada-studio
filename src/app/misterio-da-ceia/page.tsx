@@ -4,6 +4,8 @@ import { buildWhatsAppLink } from "@/data/content";
 import NadaWordmark from "@/components/NadaWordmark";
 import SectionMarker from "@/components/SectionMarker";
 import BarraCompra from "@/components/kit/BarraCompra";
+import SelosCompra from "@/components/kit/SelosCompra";
+import DiasNatal from "@/components/kit/DiasNatal";
 import BotaoCheckout from "@/components/kit/BotaoCheckout";
 import PerguntasKit from "@/components/kit/PerguntasKit";
 import EnvelopeCeia from "@/components/misterio/EnvelopeCeia";
@@ -113,9 +115,8 @@ export default function MisterioDaCeiaPage() {
               </div>
               <BotaoCheckout checkout={CHECKOUT} texto={JOGO.botao} className={BOTAO_VINHO} />
             </div>
-            <p className="mt-4 text-[15px] font-medium" style={{ color: PINHEIRO }}>
-              {JOGO.apoio}
-            </p>
+            <SelosCompra cor={PINHEIRO} />
+            <DiasNatal dia={24} depois={JOGO.apoio} cor={VINHO} />
             <p className="prose-measure mt-6 text-[18px] text-black/75 md:text-[20px]">{DOBRA.descricao}</p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Para jogar">
               {DOBRA.requisitos.map((r) => (
@@ -284,10 +285,7 @@ export default function MisterioDaCeiaPage() {
                 <Preco />
                 <p className="mt-2 text-[15px] text-black/60">{JOGO.rotuloPreco}</p>
                 <BotaoCheckout checkout={CHECKOUT} texto={JOGO.botao} className={`mt-8 w-full ${BOTAO_VINHO}`} />
-                <p className="mt-4 text-[15px] text-black/65">{JOGO.entrega}</p>
-                <p className="mt-2 text-[15px] font-medium" style={{ color: PINHEIRO }}>
-                  {JOGO.apoio}
-                </p>
+                <SelosCompra cor={PINHEIRO} />
               </div>
             </div>
           </div>
@@ -337,7 +335,7 @@ export default function MisterioDaCeiaPage() {
             <div className="mt-8">
               <BotaoCheckout checkout={CHECKOUT} texto={JOGO.botao} className={BOTAO_VINHO} />
             </div>
-            <p className="mx-auto mt-5 max-w-xl text-[15px] text-white/75">{JOGO.apoio}</p>
+            <SelosCompra escuro centro />
           </div>
         </section>
       </main>
