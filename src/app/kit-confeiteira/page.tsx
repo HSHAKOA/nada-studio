@@ -15,7 +15,6 @@ import {
   GRUPOS,
   KIT,
   OFERTA,
-  ORIGEM,
   PASSOS,
   PERGUNTAS,
 } from "@/data/kit-confeiteira";
@@ -166,32 +165,12 @@ export default function KitConfeiteiraPage() {
           </div>
         </section>
 
-        {/* 4. Como é feito. Sem depoimento inventado. */}
-        <section className="section pt-0">
-          <div className="wrap md:grid md:grid-cols-12 md:gap-6" data-entra="fade">
-            <div className="md:col-span-5">
-              <SectionMarker label="Como é feito" number="004" estatico />
-              <h2 className="text-[clamp(32px,4.2vw,52px)]">{ORIGEM.titulo}</h2>
-            </div>
-            <div className="mt-8 md:col-span-6 md:col-start-7 md:mt-0">
-              <p className="text-[17px] text-black/75">{ORIGEM.texto}</p>
-              <ul className="regua-topo mt-6">
-                {ORIGEM.itens.map((item) => (
-                  <li key={item} className="regua py-4 text-[17px] text-black/70">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Oferta: área de decisão, nada se move. */}
+        {/* 4. Oferta: área de decisão, nada se move. */}
         <section id="oferta" className="section pt-0 scroll-mt-8">
           <div className="wrap">
             <div className="border-2 p-8 md:grid md:grid-cols-12 md:gap-6 md:p-12" style={{ borderColor: VERMELHO }}>
               <div className="md:col-span-6">
-                <SectionMarker label="Oferta" number="005" estatico />
+                <SectionMarker label="Oferta" number="004" estatico />
                 <h2 className="text-[clamp(32px,4.2vw,52px)]">{OFERTA.titulo}</h2>
                 <ul className="mt-8 flex flex-col gap-3">
                   {OFERTA.inclui.map((item) => (
@@ -212,21 +191,21 @@ export default function KitConfeiteiraPage() {
           </div>
         </section>
 
-        {/* 6. Garantia */}
+        {/* 5. Garantia */}
         <section className="section pt-0">
           <div className="wrap md:grid md:grid-cols-12 md:gap-6" data-entra="fade">
             <div className="md:col-span-7">
-              <SectionMarker label="Garantia" number="006" estatico />
+              <SectionMarker label="Garantia" number="005" estatico />
               <h2 className="text-[clamp(32px,4.2vw,52px)]">{GARANTIA.titulo}</h2>
               <p className="prose-measure mt-4 text-[18px] text-black/70">{GARANTIA.texto}</p>
             </div>
           </div>
         </section>
 
-        {/* 7. Perguntas e chamada final */}
+        {/* 6. Perguntas e chamada final */}
         <section className="section pt-0">
           <div className="wrap" data-entra="fade">
-            <SectionMarker label="Perguntas" number="007" estatico />
+            <SectionMarker label="Perguntas" number="006" estatico />
             <h2 className="max-w-2xl text-[clamp(32px,4.2vw,52px)]">O que toda confeiteira pergunta antes de comprar.</h2>
             <PerguntasKit perguntas={PERGUNTAS} />
           </div>
