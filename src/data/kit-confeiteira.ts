@@ -17,23 +17,31 @@ export const KIT = {
 
 export const DOBRA = {
   selo: "Natal 2026",
-  gancho: "Seu panetone de R$ 50 te dá quanto de lucro?",
-  titulo: "Cardápio de Natal pronto e o preço certo de cada encomenda.",
-  sub: "Cardápio editável no Canva grátis e uma planilha que calcula custo, preço e lucro de panetone, chocotone, pavê e cesta. Pra você abrir as encomendas essa semana.",
+  gancho: "Pedido de Natal no WhatsApp, no caderno e na cabeça?",
+  titulo: "Suas encomendas de Natal organizadas e com o preço certo.",
+  sub: "Uma planilha que anota cada pedido, o sinal no Pix e quanto falta receber, e calcula o preço de panetone, chocotone, pavê e cesta. Mais o cardápio de Natal pronto pra editar no Canva grátis.",
 };
 
 // Amostra do cardápio desenhada em HTML (não é foto): mostra o tipo de página
 // que a pessoa recebe. Preços de exemplo, com a conta da planilha.
-export const AMOSTRA = {
-  titulo: "Encomendas de Natal",
-  prazo: "Pedidos até 18/12 · Entregas até 24/12",
-  itens: [
-    ["Panetone trufado 500 g", "R$ 53"],
-    ["Chocotone 500 g", "R$ 48"],
-    ["Pavê de Ninho com morango", "R$ 85"],
-    ["Cesta de Natal pequena", "R$ 120"],
-  ] as [string, string][],
-  rodape: "[Seu nome] · [Seu WhatsApp]",
+// Prints reais do que vem no kit: o cardápio A4 exportado do Canva e a aba
+// Encomendas da planilha (com os pedidos de exemplo que já vêm nela).
+export const PRINTS = {
+  cardapio: {
+    src: "/kit-confeiteira/cardapio-960.webp",
+    srcPequena: "/kit-confeiteira/cardapio-480.webp",
+    largura: 960,
+    altura: 744,
+    alt: "Topo do cardápio de Natal do kit: Encomendas de Natal, pedidos até 18/12, panetone trufado R$ 58, chocotone R$ 46, pavê de Ninho R$ 95.",
+  },
+  encomendas: {
+    src: "/kit-confeiteira/encomendas-960.webp",
+    srcPequena: "/kit-confeiteira/encomendas-480.webp",
+    largura: 960,
+    altura: 329,
+    alt: "Aba Encomendas da planilha: faturamento, sinais recebidos, quanto falta receber e lucro, com uma linha por pedido.",
+  },
+  legenda: "Prints do kit: cardápio A4 e aba Encomendas da planilha.",
 };
 
 export const PASSOS = [
@@ -62,7 +70,8 @@ export const GRUPOS: Grupo[] = [
   {
     nome: "Entregar no prazo",
     itens: [
-      ["05", "Calendário de encomendas até 24/12", "Data limite de pedido, de produção e de entrega, pra não aceitar mais do que dá conta."],
+      ["05", "Controle de encomendas", "Uma linha por pedido: cliente, doce, data de entrega, sinal no Pix e quanto falta receber. O total do Natal se soma sozinho."],
+      ["06", "Calendário de encomendas até 24/12", "Data limite de pedido, de produção e de entrega, pra não aceitar mais do que dá conta."],
     ],
   },
 ];
@@ -85,7 +94,7 @@ export const OFERTA = {
   titulo: "Tudo por R$ 27.",
   inclui: [
     "Cardápio de Natal editável no Canva grátis",
-    "Planilha de preço de Natal em Excel, que abre também no Google Planilhas",
+    "Planilha de preço e controle de encomendas, em Excel e Google Planilhas",
     "Mensagens prontas e calendário de encomendas até 24/12",
     "Garantia de 7 dias",
   ],
@@ -125,5 +134,5 @@ export const PERGUNTAS = [
 ];
 
 export const FECHO = {
-  titulo: "Abre as encomendas com o preço certo.",
+  titulo: "Abre as encomendas organizada e com o preço certo.",
 };

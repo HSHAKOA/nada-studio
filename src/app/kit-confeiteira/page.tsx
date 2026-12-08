@@ -7,7 +7,6 @@ import BotaoCheckout from "@/components/kit/BotaoCheckout";
 import CalculadoraPreco from "@/components/kit/CalculadoraPreco";
 import PerguntasKit from "@/components/kit/PerguntasKit";
 import {
-  AMOSTRA,
   CHECKOUT,
   DOBRA,
   FECHO,
@@ -17,6 +16,7 @@ import {
   OFERTA,
   PASSOS,
   PERGUNTAS,
+  PRINTS,
 } from "@/data/kit-confeiteira";
 
 // Página de venda de Natal que recebe anúncio, no molde do /kit-agencia: sem
@@ -24,7 +24,7 @@ import {
 // Fora do sitemap e sem indexação enquanto o produto está em teste.
 //
 // Produto pronto antes da 1ª venda: acesso na hora pela área de membros da
-// Ticto. Sem foto: a amostra do cardápio é desenhada em HTML.
+// Ticto. No topo, prints reais do cardápio e da aba Encomendas da planilha.
 // O vermelho é só do selo de Natal e da amostra; dobra, oferta e chamada final
 // não animam (áreas de decisão).
 export const metadata: Metadata = {
@@ -58,30 +58,28 @@ function Entrega({ escuro = false, extra = "" }: { escuro?: boolean; extra?: str
   );
 }
 
-function AmostraCardapio() {
+function Print({ img, className = "" }: { img: typeof PRINTS.cardapio; className?: string }) {
   return (
-    <figure className="mx-auto max-w-sm">
-      <div className="border-4 p-7 md:p-9" style={{ borderColor: VERMELHO }}>
-        <p className="text-[13px] font-medium uppercase tracking-[0.14em]" style={{ color: VERMELHO }}>
-          Cardápio
-        </p>
-        <p className="mt-2 font-display text-[clamp(28px,3.4vw,40px)] font-black leading-[1.02] tracking-[-0.03em]">
-          {AMOSTRA.titulo}
-        </p>
-        <p className="mt-3 text-[14px] text-black/60">{AMOSTRA.prazo}</p>
-        <ul className="mt-6 border-t border-black/15">
-          {AMOSTRA.itens.map(([nome, preco]) => (
-            <li key={nome} className="flex items-baseline justify-between gap-4 border-b border-black/15 py-3.5">
-              <span className="text-[16px]">{nome}</span>
-              <span className="shrink-0 font-medium tabular-nums">{preco}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5 text-[13px] text-black/50">{AMOSTRA.rodape}</p>
-      </div>
-      <figcaption className="mt-3 text-[13px] text-black/55">
-        Exemplo de página do cardápio. No Canva você troca itens, fotos, preços e cores.
-      </figcaption>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={img.src}
+      srcSet={`${img.srcPequena} 480w, ${img.src} 960w`}
+      sizes="(min-width: 1024px) 40vw, 92vw"
+      width={img.largura}
+      height={img.altura}
+      alt={img.alt}
+      fetchPriority="high"
+      className={`block h-auto w-full border border-black/15 bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.35)] ${className}`}
+    />
+  );
+}
+
+function PrintsKit() {
+  return (
+    <figure className="mx-auto max-w-xl">
+      <Print img={PRINTS.cardapio} />
+      <Print img={PRINTS.encomendas} className="relative -mt-10 ml-6 w-[calc(100%-1.5rem)] md:-mt-14 md:ml-12 md:w-[calc(100%-3rem)]" />
+      <figcaption className="mt-3 text-[13px] text-black/55">{PRINTS.legenda}</figcaption>
     </figure>
   );
 }
@@ -95,7 +93,7 @@ export default function KitConfeiteiraPage() {
 
       <main>
         {/* 1. Dobra: selo de Natal, gancho do anúncio e botão visível no celular sem rolar. */}
-        <section className="wrap pt-6 pb-[clamp(72px,12vw,180px)] md:pt-16 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6">
+        <section className="wrap pt-4 pb-[clamp(72px,12vw,180px)] md:pt-16 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6">
           <div className="lg:col-span-7">
             <p
               className="inline-block px-3 py-1 text-[13px] font-bold uppercase tracking-[0.14em] text-white"
@@ -103,19 +101,19 @@ export default function KitConfeiteiraPage() {
             >
               {DOBRA.selo}
             </p>
-            <p className="mt-5 max-w-2xl text-[18px] font-medium text-black/70 md:text-[20px]">{DOBRA.gancho}</p>
-            <h1 className="mt-4 max-w-4xl text-[clamp(42px,6.5vw,78px)] font-black leading-[1.02] tracking-[-0.035em] lg:text-[clamp(52px,5vw,70px)]">
+            <p className="mt-4 max-w-2xl text-[17px] font-medium text-black/70 md:mt-5 md:text-[20px]">{DOBRA.gancho}</p>
+            <h1 className="mt-3 max-w-4xl text-[clamp(34px,6.5vw,78px)] font-black leading-[1.02] tracking-[-0.035em] lg:text-[clamp(52px,5vw,70px)]">
               {DOBRA.titulo}
             </h1>
-            <p className="prose-measure mt-6 text-[18px] text-black/70 md:text-[20px]">{DOBRA.sub}</p>
-            <div className="mt-8 flex flex-col gap-5 md:flex-row md:items-center md:gap-10">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-8 md:gap-10">
               <Preco />
-              <BotaoCheckout checkout={CHECKOUT} texto={KIT.botao} className="self-start" />
+              <BotaoCheckout checkout={CHECKOUT} texto={KIT.botao} />
             </div>
             <Entrega />
+            <p className="prose-measure mt-6 text-[17px] text-black/70 md:text-[20px]">{DOBRA.sub}</p>
           </div>
-          <div className="mt-12 lg:col-span-5 lg:mt-0">
-            <AmostraCardapio />
+          <div className="mt-10 lg:col-span-5 lg:mt-0">
+            <PrintsKit />
           </div>
         </section>
 
