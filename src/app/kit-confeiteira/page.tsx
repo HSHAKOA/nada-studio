@@ -92,9 +92,9 @@ export default function KitConfeiteiraPage() {
       </header>
 
       <main>
-        {/* 1. Dobra: selo de Natal, gancho do anúncio e botão visível no celular sem rolar. */}
-        <section className="wrap pt-4 pb-[clamp(72px,12vw,180px)] md:pt-16 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6">
-          <div className="lg:col-span-7">
+        {/* 1. Dobra: gancho do anúncio, botão visível no celular sem rolar e, logo abaixo, os prints reais do kit. */}
+        <section className="wrap pt-4 pb-[clamp(72px,12vw,180px)] md:pt-16 lg:grid lg:grid-cols-12 lg:gap-x-6">
+          <div className="lg:col-span-7 lg:row-start-1 lg:self-end">
             <p
               className="inline-block px-3 py-1 text-[13px] font-bold uppercase tracking-[0.14em] text-white"
               style={{ backgroundColor: VERMELHO }}
@@ -110,11 +110,13 @@ export default function KitConfeiteiraPage() {
               <BotaoCheckout checkout={CHECKOUT} texto={KIT.botao} />
             </div>
             <Entrega />
-            <p className="prose-measure mt-6 text-[17px] text-black/70 md:text-[20px]">{DOBRA.sub}</p>
           </div>
-          <div className="mt-10 lg:col-span-5 lg:mt-0">
+          <div className="mt-8 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center">
             <PrintsKit />
           </div>
+          <p className="prose-measure mt-8 text-[17px] text-black/70 md:text-[20px] lg:col-span-7 lg:row-start-2 lg:mt-6 lg:self-start">
+            {DOBRA.sub}
+          </p>
         </section>
 
         {/* 2. Como funciona */}
