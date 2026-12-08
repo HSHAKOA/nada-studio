@@ -16,10 +16,10 @@ export const JOGO = {
   nome: "Mistério da Ceia",
   nomeCompleto: "Mistério da Ceia: O Presente Desaparecido",
   preco: "R$ 37",
-  rotuloPreco: "à vista no Pix ou no cartão. No cartão, dá para parcelar com juros.",
+  rotuloPreco: "pagamento único, no Pix ou no cartão",
   botao: "Quero o Mistério da Ceia",
   botaoCurto: "Quero o jogo",
-  apoio: "É um PDF para imprimir em casa. Nada chega pelo correio.",
+  apoio: "Chega no seu e-mail na hora: imprime em casa e joga na ceia.",
   entrega: "O acesso aos arquivos chega no e-mail da compra assim que o pagamento é aprovado.",
 };
 
@@ -51,7 +51,7 @@ export const PASSOS = [
 export const VIDEO = {
   titulo: "Veja como funciona",
   descricao:
-    "Um minuto, com narração: os arquivos, a impressão, as rodadas e a ficha de acusação. Não precisa assistir para comprar.",
+    "Um minuto, com narração: os arquivos, a impressão, as rodadas e a ficha de acusação.",
   transcricao:
     "A narração explica o jogo, a preparação e o que vem no kit, sem contar a solução. O vídeo mostra, em ordem: o título “Um presente sumiu. Quem escondeu?”; a capa do kit e as cinco fichas de personagem; os passos baixar, imprimir e separar; o anfitrião que conduz e conhece a solução, com o grupo que investiga; as rodadas de pistas, a comparação de versões e a ficha de acusação; e a lista dos seis arquivos.",
 };
@@ -169,8 +169,8 @@ export const OFERTA = {
   inclui: [
     "Seis arquivos PDF: Comece aqui, Guia do anfitrião, Personagens, Pistas e votação, Solução e Impressão econômica",
     "Os seis PDFs também num único ZIP",
-    "Acesso pela área de membros da Ticto",
-    "Reembolso em até 7 dias pela Ticto",
+    "Acesso na hora, no e-mail da compra",
+    "Garantia de 7 dias",
   ],
 };
 

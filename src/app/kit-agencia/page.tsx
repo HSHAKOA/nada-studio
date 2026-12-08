@@ -4,6 +4,7 @@ import { metadadosDePagina } from "@/lib/metadados";
 import NadaWordmark from "@/components/NadaWordmark";
 import SectionMarker from "@/components/SectionMarker";
 import BarraCompra from "@/components/kit/BarraCompra";
+import SelosCompra from "@/components/kit/SelosCompra";
 import BotaoCheckout from "@/components/kit/BotaoCheckout";
 import CalculadoraHora from "@/components/kit/CalculadoraHora";
 import PerguntasKit from "@/components/kit/PerguntasKit";
@@ -36,14 +37,6 @@ function Preco({ escuro = false }: { escuro?: boolean }) {
   );
 }
 
-function Entrega({ escuro = false, extra = "" }: { escuro?: boolean; extra?: string }) {
-  return (
-    <p className={`mt-4 text-[15px] ${escuro ? "text-white/65" : "text-black/65"}`}>
-      {KIT.entrega}
-      {extra && ` ${extra}`}
-    </p>
-  );
-}
 
 export default function KitAgenciaPage() {
   return (
@@ -64,7 +57,7 @@ export default function KitAgenciaPage() {
               <Preco />
               <BotaoCheckout />
             </div>
-            <Entrega />
+            <SelosCompra />
             <p className="prose-measure mt-6 text-[17px] text-black/70 md:text-[20px]">{DOBRA.sub}</p>
           </div>
           <div className="mt-12 lg:col-span-5 lg:mt-0">
@@ -181,7 +174,7 @@ export default function KitAgenciaPage() {
                 <Preco />
                 <p className="mt-2 text-[15px] text-black/60">{OFERTA.rotuloPreco}</p>
                 <BotaoCheckout className="mt-8 w-full" />
-                <Entrega />
+                <SelosCompra />
               </div>
             </div>
           </div>
@@ -219,7 +212,7 @@ export default function KitAgenciaPage() {
               <BotaoCheckout />
             </div>
             <div className="mx-auto max-w-xl">
-              <Entrega escuro extra="Garantia de 7 dias." />
+              <SelosCompra escuro centro />
             </div>
           </div>
         </section>
