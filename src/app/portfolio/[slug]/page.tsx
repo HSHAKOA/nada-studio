@@ -18,11 +18,25 @@ export function generateStaticParams() {
   return PROJETOS.map((p) => ({ slug: p.slug }));
 }
 
+// Primeira versão que cabe no limite; a última só por garantia, cortada na palavra.
+function descricaoDoCase(subtitulo: string, chamada: string, max = 155) {
+  const opcoes = [
+    `${subtitulo}, projeto da NADA Studio. ${chamada}`,
+    `${chamada} Projeto da NADA Studio.`,
+    chamada,
+  ];
+  const cabe = opcoes.find((o) => o.length <= max);
+  return cabe ?? chamada.slice(0, chamada.lastIndexOf(" ", max)) + ".";
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const projeto = projetoPorSlug((await params).slug);
   if (!projeto) return {};
-  const titulo = `${projeto.nome} · ${projeto.subtitulo}`;
-  const descricao = `${projeto.subtitulo} feito pela NADA Studio. ${projeto.chamada}`;
+  // Google corta o title perto de 60 caracteres e a descrição perto de 155.
+  // O template da raiz soma " · NADA Studio" (14) ao título.
+  const longo = `${projeto.nome} · ${projeto.subtitulo}`;
+  const titulo = longo.length + 14 <= 60 ? longo : projeto.nome;
+  const descricao = descricaoDoCase(projeto.subtitulo, projeto.chamada);
   // Sobrescrever openGraph descarta o da raiz: a imagem padrão volta explícita.
   // ponytail: imagem de compartilhamento própria por case quando houver arte 1200×630.
   const imagem = { url: "/opengraph-image.png", width: 1200, height: 630, alt: "NADA Studio · Do nada nasce tudo" };
