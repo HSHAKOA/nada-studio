@@ -94,7 +94,7 @@ export default function MisterioDaCeiaPage() {
 
       <main>
         {/* 1. Dobra: título, preço e botão na primeira pintura; o envelope é o único movimento. */}
-        <section className="wrap relative pt-6 pb-[clamp(64px,10vw,150px)] md:pt-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8">
+        <section className="wrap relative pt-4 pb-[clamp(64px,10vw,150px)] md:pt-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8">
           <NeveCeia tipo="cristal" cor={DOURADO} densidade={1.6} />
           <div className="relative lg:col-span-7">
             <p
@@ -103,9 +103,19 @@ export default function MisterioDaCeiaPage() {
             >
               {DOBRA.etiqueta}
             </p>
-            <h1 className="mt-5 max-w-3xl text-[clamp(44px,7vw,84px)] font-black leading-[1.0] tracking-[-0.035em] lg:text-[clamp(52px,5.4vw,76px)]">
+            <h1 className="mt-4 max-w-3xl text-[clamp(38px,7vw,84px)] font-black leading-[1.0] tracking-[-0.035em] lg:text-[clamp(52px,5.4vw,76px)]">
               {DOBRA.titulo}
             </h1>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-8 md:gap-10">
+              <div>
+                <Preco />
+                <p className="mt-1 text-[14px] text-black/60">{JOGO.rotuloPreco}</p>
+              </div>
+              <BotaoCheckout checkout={CHECKOUT} texto={JOGO.botao} className={BOTAO_VINHO} />
+            </div>
+            <p className="mt-4 text-[15px] font-medium" style={{ color: PINHEIRO }}>
+              {JOGO.apoio}
+            </p>
             <p className="prose-measure mt-6 text-[18px] text-black/75 md:text-[20px]">{DOBRA.descricao}</p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Para jogar">
               {DOBRA.requisitos.map((r) => (
@@ -114,16 +124,6 @@ export default function MisterioDaCeiaPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-col gap-5 md:flex-row md:items-center md:gap-10">
-              <div>
-                <Preco />
-                <p className="mt-1 text-[14px] text-black/60">{JOGO.rotuloPreco}</p>
-              </div>
-              <BotaoCheckout checkout={CHECKOUT} texto={JOGO.botao} className={`self-start ${BOTAO_VINHO}`} />
-            </div>
-            <p className="mt-5 text-[15px] font-medium" style={{ color: PINHEIRO }}>
-              {JOGO.apoio}
-            </p>
           </div>
           <div className="relative mt-12 lg:col-span-5 lg:mt-0">
             <EnvelopeCeia cartas={CARTAS} />
