@@ -149,6 +149,18 @@ export default function RootLayout({
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
               gtag('config', 'G-BGYNR7JBZW');
+              document.addEventListener('click', function(e){
+                var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+                if (!a) return;
+                var msg = '';
+                try { msg = new URL(a.href).searchParams.get('text') || ''; } catch(_) {}
+                gtag('event', 'generate_lead', {
+                  method: 'whatsapp',
+                  cta_mensagem: msg.slice(0, 100),
+                  cta_texto: (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 100),
+                  pagina: location.pathname
+                });
+              }, { capture: true });
             `,
           }}
         />
