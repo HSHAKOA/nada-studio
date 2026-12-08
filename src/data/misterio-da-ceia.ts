@@ -16,6 +16,7 @@ export const JOGO = {
   nome: "Mistério da Ceia",
   nomeCompleto: "Mistério da Ceia: O Presente Desaparecido",
   preco: "R$ 37",
+  precoDe: "R$ 57",
   rotuloPreco: "pagamento único, no Pix ou no cartão",
   botao: "Quero o Mistério da Ceia",
   botaoCurto: "Quero o jogo",

@@ -70,6 +70,8 @@ const CARTAS: [{ src: string; alt: string }, { src: string; alt: string }, { src
 function Preco({ escuro = false }: { escuro?: boolean }) {
   return (
     <p className={`font-display text-[clamp(32px,4.2vw,52px)] font-black leading-none tracking-[-0.03em] ${escuro ? "text-white" : ""}`}>
+      <s className="mb-1.5 block font-sans text-[17px] font-semibold tracking-normal opacity-55">de {JOGO.precoDe}</s>
+      <span className="sr-only">por </span>
       {JOGO.preco}
     </p>
   );
