@@ -11,6 +11,7 @@ export const CHECKOUT = "https://checkout.ticto.app/ODEA1B20C";
 export const KIT = {
   nome: "Kit encomendas de Natal",
   preco: "R$ 27",
+  precoDe: "R$ 47",
   botao: "Quero o kit por R$ 27",
   entrega: "Produto 100% digital. Acesso na hora, na área de membros, assim que o pagamento é aprovado.",
 };

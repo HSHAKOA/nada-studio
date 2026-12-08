@@ -10,6 +10,7 @@ export const CHECKOUT = "https://checkout.ticto.app/OB58C5C6D";
 
 export const KIT = {
   preco: "R$ 47",
+  precoDe: "R$ 67",
   botao: "Quero o kit por R$ 47",
   entrega: "Produto 100% digital. Acesso imediato pela área de membros da Ticto.",
 };

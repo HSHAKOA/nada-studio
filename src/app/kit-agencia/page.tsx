@@ -32,6 +32,8 @@ function Preco({ escuro = false }: { escuro?: boolean }) {
     <p
       className={`font-display text-[clamp(32px,4.2vw,52px)] font-black leading-none tracking-[-0.03em] ${escuro ? "text-white" : ""}`}
     >
+      <s className="mb-1.5 block font-sans text-[17px] font-semibold tracking-normal opacity-55">de {KIT.precoDe}</s>
+      <span className="sr-only">por </span>
       {KIT.preco}
     </p>
   );
