@@ -54,18 +54,18 @@ export default function KitAgenciaPage() {
 
       <main>
         {/* 1. Dobra: o gancho do anúncio, o resultado e o botão visível no celular sem rolar. O print vem depois do botão. */}
-        <section className="wrap pt-6 pb-[clamp(72px,12vw,180px)] md:pt-16 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6">
+        <section className="wrap pt-4 pb-[clamp(72px,12vw,180px)] md:pt-16 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6">
           <div className="lg:col-span-7">
-            <p className="max-w-2xl text-[18px] font-medium text-black/70 md:text-[20px]">{DOBRA.gancho}</p>
-            <h1 className="mt-4 max-w-4xl text-[clamp(42px,6.5vw,78px)] font-black leading-[1.02] tracking-[-0.035em] lg:text-[clamp(52px,5vw,70px)]">
+            <p className="max-w-2xl text-[17px] font-medium text-black/70 md:text-[20px]">{DOBRA.gancho}</p>
+            <h1 className="mt-3 max-w-4xl text-[clamp(34px,6.5vw,78px)] font-black leading-[1.02] tracking-[-0.035em] lg:text-[clamp(52px,5vw,70px)]">
               {DOBRA.titulo}
             </h1>
-            <p className="prose-measure mt-6 text-[18px] text-black/70 md:text-[20px]">{DOBRA.sub}</p>
-            <div className="mt-8 flex flex-col gap-5 md:flex-row md:items-center md:gap-10">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-8 md:gap-10">
               <Preco />
-              <BotaoCheckout className="self-start" />
+              <BotaoCheckout />
             </div>
             <Entrega />
+            <p className="prose-measure mt-6 text-[17px] text-black/70 md:text-[20px]">{DOBRA.sub}</p>
           </div>
           <div className="mt-12 lg:col-span-5 lg:mt-0">
             <Image
