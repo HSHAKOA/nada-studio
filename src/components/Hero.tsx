@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Ponto from "@/components/Ponto";
 import TituloRotativo from "@/components/TituloRotativo";
+import NeveCeia from "@/components/misterio/NeveCeia";
+import { NATAL, NATAL_TEXTO } from "@/lib/natal";
 import {
   buildWhatsAppLink,
   HERO_CTA,
@@ -82,6 +84,8 @@ export default function Hero({ local }: { local: string }) {
 
   return (
     <section ref={heroRef} id="top" className="relative flex min-h-[100svh] flex-col pt-28 pb-8">
+      {/* Temporada de Natal: neve de cristais em tinta, leve, atrás do texto. */}
+      {NATAL && <NeveCeia tipo="cristal" cor="#000" densidade={0.9} alfa={0.45} />}
       <div className="wrap relative z-10 flex flex-1 flex-col justify-center">
         {/* Na fonte dos títulos (Archivo), em preto: é da família do título e
             é lida antes dele. */}
@@ -108,6 +112,14 @@ export default function Hero({ local }: { local: string }) {
             Ver o que a gente faz
           </Link>
         </div>
+
+        {NATAL && (
+          <p className="mt-6">
+            <Link href="/#natal" className="link-u inline-block py-2 text-[15px] font-medium">
+              {NATAL_TEXTO.hero} <span className="seta" aria-hidden>→</span>
+            </Link>
+          </p>
+        )}
       </div>
 
       <div className="wrap relative z-10 mt-12 flex items-end justify-between gap-6">

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionMarker from "@/components/SectionMarker";
+import NeveCeia from "@/components/misterio/NeveCeia";
 import { buildWhatsAppLink, DIAGNOSTICO_CTA, sectionMarkers } from "@/data/content";
 import { MQ, movimentoLiberado } from "@/lib/motion";
 import { circulo, PONTO_PX, raioQueCobre } from "@/lib/ponto";
@@ -16,6 +17,8 @@ type Props = {
   texto?: string;
   botao?: string;
   mensagem?: string;
+  // Temporada de Natal: neve branca caindo atrás do fecho.
+  neve?: boolean;
 };
 
 // Fecho com o mesmo gesto da abertura: o ponto da marca reaparece pequeno no
@@ -28,6 +31,7 @@ export default function CTA({
   texto = "Chama no WhatsApp, conta o que trava o seu dia e a gente te mostra como resolver.",
   botao = DIAGNOSTICO_CTA,
   mensagem = "Oi! Quero o diagnóstico gratuito. Posso contar o que trava o meu dia?",
+  neve = false,
 }: Props) {
   const secaoRef = useRef<HTMLElement>(null);
   const imaRef = useRef<HTMLSpanElement>(null);
@@ -108,8 +112,9 @@ export default function CTA({
   }, []);
 
   return (
-    <section ref={secaoRef} id="comecar" className="section section-invert">
-      <div className="wrap text-center">
+    <section ref={secaoRef} id="comecar" className="section section-invert relative">
+      {neve && <NeveCeia cor="#fff" densidade={3} alfa={0.7} />}
+      <div className="wrap relative text-center">
         <div className="flex justify-center">
           <SectionMarker label="Vamos começar" number={numero || undefined} />
         </div>

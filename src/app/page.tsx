@@ -9,6 +9,8 @@ import PortfolioTeaser from "@/components/sections/PortfolioTeaser";
 import WhatWeDo from "@/components/sections/WhatWeDo";
 import Pricing from "@/components/sections/Pricing";
 import CTA from "@/components/sections/CTA";
+import NatalVitrine from "@/components/natal/NatalVitrine";
+import { NATAL, NATAL_TEXTO } from "@/lib/natal";
 import Footer from "@/components/Footer";
 import { HERO_LOCAL } from "@/data/content";
 
@@ -30,11 +32,13 @@ export default function Home() {
       <main>
         <Hero local={HERO_LOCAL} />
         <WhatWeDo />
+        {/* Temporada de Natal (src/lib/natal.ts): a vitrine dos dois produtos. */}
+        {NATAL && <NatalVitrine />}
         <Symptoms />
         <BeforeAfter />
         <PortfolioTeaser />
         <Pricing />
-        <CTA />
+        <CTA titulo={NATAL ? NATAL_TEXTO.cta.titulo : undefined} neve={NATAL} />
       </main>
       <Footer />
       <WhatsAppFixo mensagem="Oi! Vi o site da NADA Studio e quero conversar." />
