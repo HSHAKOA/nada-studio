@@ -30,6 +30,7 @@ Regras:
 - Tailwind só lê `src/` (`source("..")` em `globals.css`).
 - Imagem nova em `public/portfolio`, `public/equipe` ou `public/motion`: `node scripts/imagens.mjs`. Vídeo novo da página Motion: `node scripts/motion.mjs` (o bruto fica em `brutos/motion/`, fora de `public/` e do git). Arquivo trocado ganha nome novo.
 - `/genjutsu:paint` nunca neste repositório (substitui os tokens existentes); usar `/genjutsu:cast`, uma experiência por vez. `bunshin` não roda aqui. UI/UX Pro Max: nunca `--persist --force` em `design-system/nada-studio`.
+- Página de venda nunca fica sem pixel do Meta (decisão do João, 11/12/2026). Toda página que leva a checkout (BotaoCheckout, BotaoVenda, BarraCompra, BarraVenda ou link da Ticto) inclui `<MetaPixel conteudo="Nome do produto" valor={preço} />` (`src/components/venda/MetaPixel.tsx`, PageView e ViewContent; InitiateCheckout e Purchase saem da Ticto). O `prebuild` roda `scripts/qa/pixel-venda.mjs` e o build falha se faltar.
 - Copy pública passa pela skill `avoid-ai-writing-ptbr`. A marca é "NADA Studio" ou o logotipo, nunca "NADA" solto.
 - Antes de entregar: `npm run lint`, `npx tsc --noEmit`, `npm run build` e os scripts de `scripts/qa/`.
 <!-- END:nada-rules -->

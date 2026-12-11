@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/qa/pixel-venda.mjs",
     "build": "next build",
     "postbuild": "node scripts/corrigir-export.mjs",
     "start": "next start",
