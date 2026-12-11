@@ -8,17 +8,27 @@
 export const CHECKOUT = "";
 
 export const KIT = {
-  nome: "Planilha do consultório",
+  nome: "Planilha do Consultório",
   preco: "R$ 27",
   precoDe: "R$ 47",
-  botao: "Quero a planilha por R$ 27",
+  botao: "Quero minha planilha agora",
+  botaoCurto: "Quero a minha",
 };
 
+// Faixa do topo: só fatos da oferta, sem prazo nem escassez.
+export const FAIXA = "Pagamento único • Sem mensalidade • Acesso na hora";
+
 export const DOBRA = {
-  selo: "Psicólogo e fisioterapeuta",
-  gancho: "Terminou a sessão, lança no celular.",
-  titulo: "Em 1 minuto você sabe quanto sobrou no mês do consultório.",
-  sub: "Uma planilha pronta pra quem atende. Você lança cada sessão e cada gasto pelo celular, e ela mostra quanto entrou, quanto saiu, quanto guardar pra imposto e quanto o convênio ainda vai pagar. Funciona no Excel e no Google Planilhas.",
+  selo: "Pra psicólogo e fisioterapeuta",
+  titulo: "Agenda cheia e conta vazia no fim do mês?",
+  destaque: "conta vazia",
+  sub: "Lance cada sessão pelo celular em segundos e descubra quanto sobrou de verdade, quanto guardar pro imposto e quanto cobrar pela sessão.",
+  checks: [
+    "Pronta pra usar no celular, no Google Planilhas ou no Excel",
+    "Mostra quanto sobrou no mês, sem você fazer conta",
+    "Separa sozinha o dinheiro do imposto",
+    "Bônus: calcula o valor mínimo da sua sessão",
+  ],
 };
 
 // Prints reais da planilha, gerados do arquivo de exemplo que vem junto
@@ -38,39 +48,59 @@ export const PRINTS = {
     altura: 479,
     alt: "Aba Lançamentos: uma linha por atendimento ou gasto, com data, tipo, iniciais do paciente, forma de pagamento, valor e se já foi pago.",
   },
-  legenda: "Prints da planilha com o mês de exemplo que vem junto.",
+  valorSessao: {
+    src: "/planilha-consultorio/valor-sessao.webp",
+    srcPequena: "/planilha-consultorio/valor-sessao-480.webp",
+    largura: 960,
+    altura: 620,
+    alt: "Aba bônus Quanto cobrar pela sessão: com R$ 2.800 de gastos fixos, R$ 6.000 pra levar pra casa e 70 atendimentos no mês, o valor mínimo da sessão dá R$ 155,20.",
+  },
+};
+
+export const DORES = {
+  titulo: "Você se reconhece em alguma dessas?",
+  itens: [
+    "Atende a semana inteira e não sabe quanto sobrou no fim do mês.",
+    "O dinheiro do consultório e o da casa estão misturados na mesma conta.",
+    "Leva susto quando chega a hora de pagar imposto.",
+    "Não lembra quem já pagou, quem deve e o que o convênio ainda não repassou.",
+    "Não reajusta a sessão porque não sabe quanto precisa cobrar.",
+    "Já baixou aplicativo de finanças e largou na primeira semana.",
+  ],
+  virada: "O problema não é quanto você ganha. É não ver pra onde o dinheiro vai.",
+};
+
+export const SOLUCAO = {
+  selo: "Conheça",
+  titulo: "A Planilha do Consultório faz a conta por você.",
+  texto: "Você só lança. Ela separa, soma e te mostra o mês inteiro numa tela.",
+  recursos: [
+    { titulo: "Lançamento em segundos", texto: "Data, tipo, iniciais do paciente e valor. Você escolhe nas opções, quase sem digitar." },
+    { titulo: "Quanto sobrou de verdade", texto: "Recebido, gastos, reserva do imposto e o que fica livre pra você." },
+    { titulo: "Convênio a receber", texto: "Sessão de convênio fica marcada até o dinheiro cair. Nada some." },
+    { titulo: "Meta do mês", texto: "Mostra quanto falta e quantos atendimentos isso dá no valor da sua sessão." },
+    { titulo: "Visão do ano", texto: "Os 12 meses lado a lado, com gráfico, pra ver o mês fraco antes dele chegar." },
+    { titulo: "Sigilo do paciente", texto: "Só as iniciais. Nada de nome completo nem de dado de saúde." },
+  ],
 };
 
 export const PASSOS = [
-  { titulo: "Compra.", texto: "Pix ou cartão no checkout da Ticto." },
-  { titulo: "Recebe.", texto: "O acesso chega no e-mail da compra assim que o pagamento é aprovado." },
-  { titulo: "Lança.", texto: "Coloca o valor da sessão e a meta uma vez. Depois é lançar cada atendimento." },
+  { titulo: "Compre", texto: "Pix ou cartão. O acesso chega no seu e-mail na hora." },
+  { titulo: "Abra", texto: "No celular pelo Google Planilhas, que é grátis, ou no Excel." },
+  { titulo: "Lance", texto: "Terminou a sessão, lança. No fim do mês, o resumo está pronto." },
 ];
 
-type Grupo = { nome: string; itens: [string, string, string][] };
+export const BONUS = {
+  selo: "Bônus incluso",
+  titulo: "Calculadora do valor da sessão",
+  texto: "Coloque seus gastos e quanto quer levar pra casa. Ela mostra o valor mínimo que a sua sessão precisa ter, já contando faltas e imposto. Chega de reajustar no chute.",
+};
 
-export const GRUPOS: Grupo[] = [
-  {
-    nome: "Lançar",
-    itens: [
-      ["01", "Aba Lançamentos", "Data, tipo, iniciais do paciente, forma de pagamento e valor. Você escolhe nas opções, quase sem digitar."],
-      ["02", "Convênio a receber", "Sessão de convênio fica marcada como a receber até o dinheiro cair. Você sabe quanto ainda vai entrar."],
-    ],
-  },
-  {
-    nome: "Ver o mês",
-    itens: [
-      ["03", "Resumo do mês", "Recebido, gastos, quanto sobrou, quanto guardar pra imposto e o que fica livre de verdade."],
-      ["04", "Meta do mês", "Mostra quanto falta pra meta e quantos atendimentos isso dá no valor da sua sessão."],
-    ],
-  },
-  {
-    nome: "Planejar o ano",
-    itens: [
-      ["05", "Visão do ano", "Os 12 meses lado a lado, com gráfico, pra ver o mês fraco antes dele chegar e planejar férias e reajuste."],
-      ["06", "Guia e exemplo preenchido", "Uma aba explica tudo em 3 passos, e um arquivo de exemplo vem com um mês inteiro lançado."],
-    ],
-  },
+export const PARA_QUEM = [
+  "Psicólogo que atende no particular, no convênio ou nos dois",
+  "Fisioterapeuta com consultório próprio ou atendimento em domicílio",
+  "Quem cobra por sessão, como nutricionista, fono e terapeuta ocupacional",
+  "Quem está começando e quer o financeiro em ordem desde o primeiro paciente",
 ];
 
 // Conta simplificada do Resumo do mês: atendimentos x valor da sessão, menos
@@ -88,19 +118,22 @@ export const CALCULADORA = {
 } as const;
 
 export const OFERTA = {
-  titulo: "Tudo por R$ 27.",
+  titulo: "Tudo o que você leva hoje",
   inclui: [
-    "Planilha financeira do consultório, em Excel e Google Planilhas",
+    "Planilha do Consultório (Excel e Google Planilhas)",
+    "Resumo do mês, meta e visão do ano prontos",
     "Arquivo de exemplo com um mês inteiro lançado",
     "Guia de uso em 3 passos dentro da planilha",
+    "Bônus: calculadora do valor da sessão",
     "Garantia de 7 dias",
   ],
-  rotuloPreco: "pagamento único, sem mensalidade",
+  rotuloPreco: "Pagamento único. Pix ou cartão.",
+  comparacao: "Menos do que você cobra por uma sessão.",
 };
 
 export const GARANTIA = {
-  titulo: "7 dias pra usar. Não serviu, devolvemos tudo.",
-  texto: "Pediu em até 7 dias da compra, a Ticto devolve 100% do valor, sem pergunta.",
+  titulo: "Risco zero: 7 dias de garantia",
+  texto: "Comprou, usou e não gostou? Peça em até 7 dias e a Ticto devolve 100% do seu dinheiro. Sem pergunta, sem burocracia.",
 };
 
 export const PERGUNTAS = [
@@ -135,5 +168,6 @@ export const PERGUNTAS = [
 ];
 
 export const FECHO = {
-  titulo: "Lance cada sessão. No fim do mês, você sabe quanto sobrou.",
+  titulo: "No fim deste mês, você vai saber quanto sobrou?",
+  texto: "Com a planilha, sim. Leva um minuto por dia.",
 };

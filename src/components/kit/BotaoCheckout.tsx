@@ -6,7 +6,7 @@ import { CHECKOUT, KIT } from "@/data/kit-agencia";
 // fbclid da Meta. Quem chega com eles na página leva junto pro checkout.
 const REPASSAR = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck", "fbclid"];
 
-function urlDoCheckout(checkout: string): string {
+export function urlDoCheckout(checkout: string): string {
   const url = new URL(checkout);
   const daPagina = new URLSearchParams(window.location.search);
   for (const nome of REPASSAR) {

@@ -1,244 +1,344 @@
 import type { Metadata } from "next";
 import { metadadosDePagina } from "@/lib/metadados";
-import NadaWordmark from "@/components/NadaWordmark";
-import SectionMarker from "@/components/SectionMarker";
-import BarraCompra from "@/components/kit/BarraCompra";
-import SelosCompra from "@/components/kit/SelosCompra";
-import BotaoCheckout from "@/components/kit/BotaoCheckout";
+import BotaoVenda from "@/components/venda/BotaoVenda";
+import BarraVenda from "@/components/venda/BarraVenda";
 import CalculadoraSobra from "@/components/kit/CalculadoraSobra";
 import PerguntasKit from "@/components/kit/PerguntasKit";
 import {
+  BONUS,
   CHECKOUT,
   DOBRA,
+  DORES,
+  FAIXA,
   FECHO,
   GARANTIA,
-  GRUPOS,
   KIT,
   OFERTA,
+  PARA_QUEM,
   PASSOS,
   PERGUNTAS,
   PRINTS,
+  SOLUCAO,
 } from "@/data/planilha-consultorio";
 
-// Página de venda da planilha financeira do consultório, no molde do
-// /kit-confeiteira: sem menu, sem WhatsApp fixo e sem link pra outra página
-// (fora o rodapé legal). Fora do sitemap e sem indexação enquanto o produto
-// está em teste.
-//
-// No topo, prints reais da planilha (abas Resumo do mês e Lançamentos, com o
-// mês de exemplo que vem junto). O verde-petróleo é só do selo e da borda da
-// oferta, a cor da própria planilha. Dobra, oferta e chamada final não
-// animam (áreas de decisão).
+// Página de venda direta da planilha do consultório. Fora do visual do site
+// de propósito: segue o padrão das páginas low ticket que rodam há meses na
+// Biblioteca de Anúncios (faixa no topo, dor na manchete, prints, preço grande,
+// botão verde repetido, bônus, garantia, perguntas). Só fatos: sem depoimento,
+// sem contador de tempo, sem número de clientes.
+// Fora do sitemap e sem indexação enquanto o produto está em teste.
 export const metadata: Metadata = {
   ...metadadosDePagina({
-    titulo: "Planilha financeira do consultório",
+    titulo: "Planilha do Consultório para psicólogo e fisioterapeuta",
     descricao:
-      "Planilha pra psicólogo e fisioterapeuta: lança cada sessão e cada gasto pelo celular e vê quanto entrou, quanto saiu, quanto guardar pra imposto e quanto sobrou no mês.",
+      "Planilha pra psicólogo e fisioterapeuta: lança cada sessão pelo celular e vê quanto sobrou no mês, quanto guardar pro imposto e quanto cobrar pela sessão.",
     caminho: "/planilha-consultorio",
   }),
   robots: { index: false, follow: false },
 };
 
-const COR = "#0f3d3e";
+const ESCURO = "bg-[#0b2e2f] text-white";
+const AMARELO = "text-[#facc15]";
 
-function Preco({ escuro = false }: { escuro?: boolean }) {
-  return (
-    <p
-      className={`font-display text-[clamp(32px,4.2vw,52px)] font-black leading-none tracking-[-0.03em] ${escuro ? "text-white" : ""}`}
-    >
-      <s className="mb-1.5 block font-sans text-[17px] font-semibold tracking-normal opacity-55">de {KIT.precoDe}</s>
-      <span className="sr-only">por </span>
-      {KIT.preco}
-    </p>
-  );
-}
+type Img = typeof PRINTS.resumo;
 
-
-function Print({ img, className = "" }: { img: typeof PRINTS.resumo; className?: string }) {
+function Print({ img, prioridade = false, className = "" }: { img: Img; prioridade?: boolean; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={img.src}
       srcSet={`${img.srcPequena} 480w, ${img.src} 960w`}
-      sizes="(min-width: 1024px) 40vw, 92vw"
+      sizes="(min-width: 1024px) 45vw, 92vw"
       width={img.largura}
       height={img.altura}
       alt={img.alt}
-      fetchPriority="high"
-      className={`block h-auto w-full border border-black/15 bg-white shadow-[0_18px_40px_-18px_rgba(0,0,0,0.35)] ${className}`}
+      fetchPriority={prioridade ? "high" : undefined}
+      loading={prioridade ? undefined : "lazy"}
+      className={`block h-auto w-full ${className}`}
     />
   );
 }
 
-function PrintsPlanilha() {
+// Moldura de notebook só em CSS, com o print real dentro.
+function Notebook({ img, prioridade = false }: { img: Img; prioridade?: boolean }) {
   return (
-    <figure className="mx-auto max-w-xl">
-      <Print img={PRINTS.resumo} />
-      <Print img={PRINTS.lancamentos} className="relative -mt-10 ml-6 w-[calc(100%-1.5rem)] md:-mt-14 md:ml-12 md:w-[calc(100%-3rem)]" />
-      <figcaption className="mt-3 text-[13px] text-black/55">{PRINTS.legenda}</figcaption>
-    </figure>
+    <div className="mx-auto w-full max-w-xl px-[5%]">
+      <div className="rounded-t-xl border-[6px] border-b-0 border-[#1f2937] bg-[#1f2937] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
+        <Print img={img} prioridade={prioridade} className="rounded-t-md" />
+      </div>
+      <div className="mx-[-6%] h-3 rounded-b-xl bg-gradient-to-b from-[#9ca3af] to-[#4b5563]" />
+    </div>
+  );
+}
+
+function Preco({ centro = false }: { centro?: boolean }) {
+  return (
+    <div className={centro ? "text-center" : ""}>
+      <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-white/70">Preço de lançamento</p>
+      <p className="mt-1 text-[17px] font-semibold text-white/80">
+        De <s className="opacity-80">{KIT.precoDe}</s> por apenas
+      </p>
+      <p className={`text-[clamp(64px,14vw,104px)] font-black leading-none tracking-[-0.04em] ${AMARELO}`}>{KIT.preco}</p>
+      <p className="mt-2 text-[15px] text-white/75">{OFERTA.rotuloPreco}</p>
+    </div>
+  );
+}
+
+function Selos({ claro = false }: { claro?: boolean }) {
+  const cor = claro ? "text-black/60" : "text-white/70";
+  return (
+    <p className={`mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[13px] font-semibold ${cor}`}>
+      <span>Compra segura</span>
+      <span aria-hidden>•</span>
+      <span>Acesso na hora</span>
+      <span aria-hidden>•</span>
+      <span>7 dias de garantia</span>
+    </p>
+  );
+}
+
+function Check({ children, claro = false }: { children: React.ReactNode; claro?: boolean }) {
+  return (
+    <li className="flex items-start gap-3 text-left text-[17px] leading-snug">
+      <span
+        aria-hidden
+        className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-[#16a34a] text-[14px] font-black text-white"
+      >
+        ✓
+      </span>
+      <span className={claro ? "text-black/80" : "text-white/90"}>{children}</span>
+    </li>
+  );
+}
+
+function Cta({ claro = false }: { claro?: boolean }) {
+  return (
+    <div className="mx-auto mt-10 max-w-md text-center">
+      <BotaoVenda texto={KIT.botao} checkout={CHECKOUT} className="w-full" />
+      <Selos claro={claro} />
+    </div>
   );
 }
 
 export default function PlanilhaConsultorioPage() {
+  const [antes, depois] = DOBRA.titulo.split(DOBRA.destaque);
   return (
-    <>
-      <header className="wrap flex h-16 items-center">
-        <NadaWordmark className="w-[96px]" />
-      </header>
+    <div className="bg-white font-sans text-[#111827]">
+      <p className="bg-[#facc15] px-4 py-2.5 text-center text-[12px] font-black uppercase tracking-[0.06em] text-black md:text-[14px]">
+        {FAIXA}
+      </p>
 
       <main>
-        {/* 1. Dobra: gancho do anúncio, botão visível no celular sem rolar e, logo abaixo, os prints reais da planilha. */}
-        <section className="wrap pt-4 pb-[clamp(72px,12vw,180px)] md:pt-16 lg:grid lg:grid-cols-12 lg:gap-x-6">
-          <div className="lg:col-span-7 lg:row-start-1 lg:self-end">
-            <p
-              className="inline-block px-3 py-1 text-[13px] font-bold uppercase tracking-[0.14em] text-white"
-              style={{ backgroundColor: COR }}
-            >
-              {DOBRA.selo}
-            </p>
-            <p className="mt-4 max-w-2xl text-[17px] font-medium text-black/70 md:mt-5 md:text-[20px]">{DOBRA.gancho}</p>
-            <h1 className="mt-3 max-w-4xl text-[clamp(34px,6.5vw,78px)] font-black leading-[1.02] tracking-[-0.035em] lg:text-[clamp(52px,5vw,70px)]">
-              {DOBRA.titulo}
-            </h1>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-8 md:gap-10">
-              <Preco />
-              <BotaoCheckout checkout={CHECKOUT} texto={KIT.botao} />
+        {/* 1. Dobra: dor na manchete, print, preço e botão. */}
+        <section className={`${ESCURO} px-5 pt-8 pb-14 md:pt-14 md:pb-20`}>
+          <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
+            <div className="text-center lg:text-left">
+              <p className="inline-block rounded-full bg-[#16a34a] px-4 py-1.5 text-[12px] font-black uppercase tracking-[0.1em] text-white md:text-[13px]">
+                {DOBRA.selo}
+              </p>
+              <h1 className="mt-5 text-[clamp(36px,9vw,64px)] font-black leading-[1.02] tracking-[-0.03em]">
+                {antes}
+                <span className="text-[#f87171] underline decoration-[#f87171] decoration-4 underline-offset-[6px]">
+                  {DOBRA.destaque}
+                </span>
+                {depois}
+              </h1>
+              <p className="mx-auto mt-5 max-w-xl text-[18px] leading-snug text-white/85 md:text-[20px] lg:mx-0">{DOBRA.sub}</p>
             </div>
-            <SelosCompra />
+            <div className="mt-10 lg:mt-0">
+              <Notebook img={PRINTS.resumo} prioridade />
+            </div>
+            <div className="mx-auto mt-10 max-w-xl lg:col-span-2 lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-12">
+              <ul className="flex flex-col gap-3">
+                {DOBRA.checks.map((c) => (
+                  <Check key={c}>{c}</Check>
+                ))}
+              </ul>
+              <div className="mt-10 text-center lg:mt-0">
+                <Preco centro />
+                <BotaoVenda texto={KIT.botao} checkout={CHECKOUT} className="mt-6 w-full max-w-md" />
+                <Selos />
+              </div>
+            </div>
           </div>
-          <div className="mt-8 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center">
-            <PrintsPlanilha />
-          </div>
-          <p className="prose-measure mt-8 text-[17px] text-black/70 md:text-[20px] lg:col-span-7 lg:row-start-2 lg:mt-6 lg:self-start">
-            {DOBRA.sub}
-          </p>
         </section>
 
-        {/* 2. Como funciona */}
-        <section className="section section-encosta border-t border-black/10">
-          <div className="wrap" data-entra="fade">
-            <SectionMarker label="Como funciona" number="002" estatico />
-            <h2 className="max-w-2xl text-[clamp(32px,4.2vw,52px)]">Três passos, nenhum programa pago.</h2>
-            <ol className="regua-topo mt-12 grid md:grid-cols-3 md:divide-x md:divide-black/15">
-              {PASSOS.map((passo, i) => (
-                <li key={passo.titulo} className="regua py-8 md:px-6 md:first:pl-0 md:last:pr-0 md:after:hidden">
-                  <span className="text-[13px] tabular-nums text-black/45">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="mt-3 text-[clamp(22px,2.6vw,32px)] font-display font-bold leading-[1.05] tracking-[-0.02em]">
-                    {passo.titulo}
-                  </p>
-                  <p className="mt-2 text-[17px] text-black/70">{passo.texto}</p>
+        {/* 2. Dor */}
+        <section className="bg-[#fef2f2] px-5 py-14 md:py-20">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-center text-[clamp(30px,6vw,46px)] font-black leading-[1.05] tracking-[-0.02em]">{DORES.titulo}</h2>
+            <ul className="mt-10 flex flex-col gap-3">
+              {DORES.itens.map((d) => (
+                <li key={d} className="flex items-start gap-3 rounded-xl bg-white p-4 text-[17px] leading-snug shadow-sm">
+                  <span
+                    aria-hidden
+                    className="grid size-7 shrink-0 place-items-center rounded-full bg-[#dc2626] text-[15px] font-black text-white"
+                  >
+                    ✕
+                  </span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-10 rounded-2xl bg-[#0b2e2f] p-6 text-center text-[clamp(22px,4.5vw,30px)] font-black leading-tight text-white">
+              {DORES.virada}
+            </p>
+            <Cta claro />
+          </div>
+        </section>
+
+        {/* 3. Solução e recursos, com print real. */}
+        <section className="px-5 py-14 md:py-20">
+          <div className="mx-auto max-w-6xl">
+            <div className="text-center">
+              <p className="text-[13px] font-black uppercase tracking-[0.14em] text-[#16a34a]">{SOLUCAO.selo}</p>
+              <h2 className="mx-auto mt-3 max-w-3xl text-[clamp(30px,6vw,50px)] font-black leading-[1.05] tracking-[-0.02em]">
+                {SOLUCAO.titulo}
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-[18px] text-black/70">{SOLUCAO.texto}</p>
+            </div>
+            <div className="mt-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
+              <div className="overflow-hidden rounded-2xl border border-black/10 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.35)]">
+                <Print img={PRINTS.lancamentos} />
+              </div>
+              <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-0">
+                {SOLUCAO.recursos.map((r) => (
+                  <li key={r.titulo} className="rounded-xl border-l-4 border-[#16a34a] bg-[#f0fdf4] p-4">
+                    <p className="text-[17px] font-black">{r.titulo}</p>
+                    <p className="mt-1 text-[15px] leading-snug text-black/70">{r.texto}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Passo a passo e a conta funcionando. */}
+        <section className="bg-[#f3f4f6] px-5 py-14 md:py-20">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-center text-[clamp(30px,6vw,46px)] font-black uppercase leading-none tracking-[-0.02em]">
+              É simples assim
+            </h2>
+            <ol className="mt-10 grid gap-4 md:grid-cols-3">
+              {PASSOS.map((p, i) => (
+                <li key={p.titulo} className="rounded-2xl bg-white p-6 text-center shadow-sm">
+                  <span className="mx-auto grid size-12 place-items-center rounded-full bg-[#0b2e2f] text-[22px] font-black text-[#facc15]">
+                    {i + 1}
+                  </span>
+                  <p className="mt-4 text-[22px] font-black">{p.titulo}</p>
+                  <p className="mt-1 text-[16px] text-black/70">{p.texto}</p>
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        {/* 3. Entregáveis e a conta da planilha funcionando. */}
-        <section className="section pt-0">
-          <div className="wrap" data-entra="fade">
-            <SectionMarker label="O que vem" number="003" estatico />
-            <h2 className="max-w-3xl text-[clamp(32px,4.2vw,52px)]">Da primeira sessão ao fechamento do ano.</h2>
-            <div className="mt-12 flex flex-col gap-14">
-              {GRUPOS.map((grupo) => (
-                <div key={grupo.nome} className="md:grid md:grid-cols-12 md:gap-6">
-                  <h3 className="mb-4 text-[clamp(22px,2.6vw,32px)] md:col-span-3 md:mb-0">{grupo.nome}</h3>
-                  <ul className="regua-topo md:col-span-9">
-                    {grupo.itens.map(([numero, nome, ganho]) => (
-                      <li key={nome} className="regua grid grid-cols-[4.5rem_1fr] gap-4 py-5 last:after:hidden">
-                        <span className="pt-1 text-[13px] tabular-nums text-black/45">{numero}</span>
-                        <span>
-                          <span className="block text-[17px] font-medium">{nome}</span>
-                          <span className="mt-1 block text-[15px] text-black/65">{ganho}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
             <CalculadoraSobra />
+            <Cta claro />
           </div>
         </section>
 
-        {/* 4. Oferta: área de decisão, nada se move. */}
-        <section id="oferta" className="section pt-0 scroll-mt-8">
-          <div className="wrap">
-            <div className="border-2 p-8 md:grid md:grid-cols-12 md:gap-6 md:p-12" style={{ borderColor: COR }}>
-              <div className="md:col-span-6">
-                <SectionMarker label="Oferta" number="004" estatico />
-                <h2 className="text-[clamp(32px,4.2vw,52px)]">{OFERTA.titulo}</h2>
-                <ul className="mt-8 flex flex-col gap-3">
-                  {OFERTA.inclui.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-[17px]">
-                      <span aria-hidden className="font-bold">✓</span>
-                      <span className="text-black/75">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-10 md:col-span-6 md:mt-0 md:border-l md:border-black/15 md:pl-10">
-                <Preco />
-                <p className="mt-2 text-[15px] text-black/60">{OFERTA.rotuloPreco}</p>
-                <BotaoCheckout checkout={CHECKOUT} texto={KIT.botao} className="mt-8 w-full" />
-                <SelosCompra />
-              </div>
+        {/* 5. Bônus real, com print da aba. */}
+        <section className="px-5 py-14 md:py-20">
+          <div className="mx-auto max-w-5xl rounded-3xl border-4 border-dashed border-[#facc15] bg-[#fffbeb] p-6 md:p-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10">
+            <div>
+              <p className="inline-block rounded-full bg-[#facc15] px-4 py-1.5 text-[13px] font-black uppercase tracking-[0.1em] text-black">
+                {BONUS.selo}
+              </p>
+              <h2 className="mt-4 text-[clamp(28px,5.5vw,42px)] font-black leading-[1.05] tracking-[-0.02em]">{BONUS.titulo}</h2>
+              <p className="mt-4 text-[17px] leading-snug text-black/75">{BONUS.texto}</p>
+              <p className="mt-4 text-[17px] font-black text-[#16a34a]">Já vem dentro da planilha, sem custo a mais.</p>
+            </div>
+            <div className="mt-8 overflow-hidden rounded-xl border border-black/10 bg-white shadow-md lg:mt-0">
+              <Print img={PRINTS.valorSessao} />
             </div>
           </div>
         </section>
 
-        {/* 5. Garantia */}
-        <section className="section pt-0">
-          <div className="wrap md:grid md:grid-cols-12 md:gap-6" data-entra="fade">
-            <div className="md:col-span-7">
-              <SectionMarker label="Garantia" number="005" estatico />
-              <h2 className="text-[clamp(32px,4.2vw,52px)]">{GARANTIA.titulo}</h2>
-              <p className="prose-measure mt-4 text-[18px] text-black/70">{GARANTIA.texto}</p>
+        {/* 6. Pra quem é */}
+        <section className="bg-[#f0fdf4] px-5 py-14 md:py-20">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-center text-[clamp(30px,6vw,46px)] font-black leading-[1.05] tracking-[-0.02em]">
+              Pra quem é a planilha
+            </h2>
+            <ul className="mt-10 flex flex-col gap-4">
+              {PARA_QUEM.map((p) => (
+                <Check key={p} claro>
+                  {p}
+                </Check>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 7. Oferta: área de decisão, nada se move. */}
+        <section id="oferta" className={`${ESCURO} scroll-mt-4 px-5 py-14 md:py-20`}>
+          <div className="mx-auto max-w-xl rounded-3xl border-2 border-[#facc15] bg-[#0f3d3e] p-6 md:p-10">
+            <h2 className="text-center text-[clamp(26px,5.5vw,38px)] font-black uppercase leading-[1.05] tracking-[-0.01em]">
+              {OFERTA.titulo}
+            </h2>
+            <ul className="mt-8 flex flex-col gap-3">
+              {OFERTA.inclui.map((item) => (
+                <Check key={item}>{item}</Check>
+              ))}
+            </ul>
+            <div className="mt-8 border-t border-white/15 pt-8">
+              <Preco centro />
+              <p className="mt-3 text-center text-[15px] font-bold text-[#86efac]">{OFERTA.comparacao}</p>
+              <BotaoVenda texto={KIT.botao} checkout={CHECKOUT} className="mt-6 w-full" />
+              <Selos />
             </div>
           </div>
         </section>
 
-        {/* 6. Perguntas e chamada final */}
-        <section className="section pt-0">
-          <div className="wrap" data-entra="fade">
-            <SectionMarker label="Perguntas" number="006" estatico />
-            <h2 className="max-w-2xl text-[clamp(32px,4.2vw,52px)]">O que todo mundo pergunta antes de comprar.</h2>
+        {/* 8. Garantia */}
+        <section className="px-5 py-14 md:py-20">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center md:flex-row md:text-left">
+            <div className="grid size-36 shrink-0 place-items-center rounded-full border-[6px] border-[#16a34a] bg-[#f0fdf4] text-[#16a34a]">
+              <span className="text-center leading-none">
+                <span className="block text-[52px] font-black">7</span>
+                <span className="block text-[14px] font-black uppercase tracking-wide">dias</span>
+              </span>
+            </div>
+            <div>
+              <h2 className="text-[clamp(28px,5.5vw,40px)] font-black uppercase leading-[1.05] tracking-[-0.01em]">{GARANTIA.titulo}</h2>
+              <p className="mt-3 text-[18px] leading-snug text-black/75">{GARANTIA.texto}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 9. Perguntas */}
+        <section className="bg-[#f3f4f6] px-5 py-14 md:py-20">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-center text-[clamp(30px,6vw,46px)] font-black leading-[1.05] tracking-[-0.02em]">Perguntas frequentes</h2>
             <PerguntasKit perguntas={PERGUNTAS} />
           </div>
         </section>
 
-        <section className="section section-invert">
-          <div className="wrap text-center">
-            <h2 className="mx-auto max-w-4xl text-[clamp(44px,8vw,112px)] font-black leading-[0.95] tracking-[-0.04em]">
-              {FECHO.titulo}
-            </h2>
-            <div className="mt-10 flex justify-center">
-              <Preco escuro />
-            </div>
+        {/* 10. Chamada final */}
+        <section className={`${ESCURO} px-5 py-14 text-center md:py-20`}>
+          <div className="mx-auto max-w-2xl">
+            <h2 className="text-[clamp(32px,7vw,56px)] font-black leading-[1.02] tracking-[-0.03em]">{FECHO.titulo}</h2>
+            <p className="mt-4 text-[19px] text-white/80">{FECHO.texto}</p>
             <div className="mt-8">
-              <BotaoCheckout checkout={CHECKOUT} texto={KIT.botao} />
+              <Preco centro />
             </div>
-            <div className="mx-auto max-w-xl">
-              <SelosCompra escuro centro />
-            </div>
+            <Cta />
           </div>
         </section>
       </main>
 
       {/* No celular, o espaço de baixo deixa o rodapé à vista acima da barra de compra fixa. */}
-      <footer className="wrap flex flex-col gap-2 pt-8 pb-[calc(104px+env(safe-area-inset-bottom))] text-[13px] text-black/60 md:flex-row md:items-center md:justify-between md:pb-8">
+      <footer className="flex flex-col items-center gap-2 bg-[#0b2e2f] px-5 pt-6 pb-[calc(110px+env(safe-area-inset-bottom))] text-[13px] text-white/60 md:flex-row md:justify-between md:pb-6">
         <span>NADA Studio</span>
         <span className="flex gap-6">
-          <a href="/politica-de-privacidade" className="link-u inline-flex min-h-11 items-center">
+          <a href="/politica-de-privacidade" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
             Política de privacidade
           </a>
-          <a href="/termos-de-uso" className="link-u inline-flex min-h-11 items-center">
+          <a href="/termos-de-uso" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
             Termos de uso
           </a>
         </span>
       </footer>
 
-      <BarraCompra nome={KIT.nome} preco={KIT.preco} checkout={CHECKOUT} texto="Quero a planilha" />
-    </>
+      <BarraVenda preco={KIT.preco} checkout={CHECKOUT} texto={KIT.botaoCurto} rotulo="Planilha do Consultório" />
+    </div>
   );
 }
