@@ -35,8 +35,11 @@ export default function Home() {
         <BeforeAfter />
         <PortfolioTeaser />
         <Pricing />
-        {/* Temporada de Natal (src/lib/natal.ts): fecho em vermelho, com neve. */}
+        {/* Temporada de Natal (src/lib/natal.ts): fecho em vermelho, com neve.
+            Sem número no marcador: o número da margem (branco em difference)
+            ficaria ciano sobre o vermelho. */}
         <CTA
+          numero={NATAL ? "" : undefined}
           titulo={NATAL ? NATAL_TEXTO.cta.titulo : undefined}
           neve={NATAL}
           fundo={NATAL ? COR_NATAL.vermelhoFundo : undefined}
