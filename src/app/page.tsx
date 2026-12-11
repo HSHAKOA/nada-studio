@@ -9,6 +9,7 @@ import PortfolioTeaser from "@/components/sections/PortfolioTeaser";
 import WhatWeDo from "@/components/sections/WhatWeDo";
 import Pricing from "@/components/sections/Pricing";
 import CTA from "@/components/sections/CTA";
+import { NATAL, NATAL_TEXTO } from "@/lib/natal";
 import Footer from "@/components/Footer";
 import { HERO_LOCAL } from "@/data/content";
 
@@ -34,7 +35,9 @@ export default function Home() {
         <BeforeAfter />
         <PortfolioTeaser />
         <Pricing />
-        <CTA />
+        {/* Temporada de Natal (src/lib/natal.ts): título de fim de ano. O
+            fundo vermelho e a neve do fecho valem pra todas as páginas (CTA). */}
+        <CTA titulo={NATAL ? NATAL_TEXTO.cta.titulo : undefined} />
       </main>
       <Footer />
       <WhatsAppFixo mensagem="Oi! Vi o site da NADA Studio e quero conversar." />

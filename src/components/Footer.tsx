@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Marquee from "@/components/Marquee";
 import NadaWordmark from "@/components/NadaWordmark";
+import GorroNatal from "@/components/natal/GorroNatal";
+import { COR_NATAL, NATAL, NATAL_TEXTO } from "@/lib/natal";
 import { SiGooglemaps, SiInstagram, SiWhatsapp } from "react-icons/si";
 import {
   GOOGLE_REVIEW_LINK,
@@ -19,11 +21,14 @@ const LINK = "link-u self-start py-3 text-sm text-white/70 hover:text-white";
 export default function Footer() {
   return (
     <footer className="section-invert border-t border-white/10 py-16">
-      <Marquee />
+      <Marquee frases={NATAL ? NATAL_TEXTO.faixa : undefined} destaque={NATAL ? COR_NATAL.vermelhoClaro : undefined} />
       <div className="wrap mt-14 grid gap-12 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div>
           {/* A marca nunca aparece como "NADA" solto: é o logotipo. */}
-          <NadaWordmark className="w-[120px] fill-white" />
+          <span className="relative block w-[120px]">
+            <NadaWordmark className="w-[120px] fill-white" />
+            {NATAL && <GorroNatal />}
+          </span>
           <p className="mt-4 max-w-[32ch] text-white/60">
             Do nada nasce tudo. Sites, automação e vídeo pra quem quer o
             tempo de volta.

@@ -10,7 +10,10 @@ const VELOCIDADE = 50; // px/s em repouso
 // Anda devagar e acelera (inclinando um pouco) conforme a velocidade do
 // scroll, depois volta ao ritmo normal. Só roda na tela; com movimento
 // reduzido, fica parada.
-export default function Marquee() {
+// `frases`: textos que se revezam na faixa (temporada de Natal). Sem ela, só
+// a frase da marca. `destaque`: cor das frases de posição par (a segunda, a
+// quarta...), pra frase da temporada sair da tinta da marca.
+export default function Marquee({ frases = [PHRASE], destaque }: { frases?: readonly string[]; destaque?: string }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -54,7 +57,7 @@ export default function Marquee() {
     };
   }, []);
 
-  const items = Array.from({ length: 8 }, () => PHRASE);
+  const items = Array.from({ length: 8 }, (_, i) => frases[i % frases.length]);
 
   return (
     <div ref={viewportRef} aria-hidden className="overflow-hidden border-y border-white/10 py-6">
@@ -63,7 +66,7 @@ export default function Marquee() {
           <span
             key={i}
             className="mx-6 whitespace-nowrap text-[clamp(20px,4vw,36px)] font-medium"
-            style={{ fontFamily: "var(--font-display)" }}
+            style={{ fontFamily: "var(--font-display)", color: destaque && i % 2 === 1 ? destaque : undefined }}
           >
             {text}
             <span className="mx-6 inline-block align-middle text-white/30">·</span>

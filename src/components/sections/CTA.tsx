@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionMarker from "@/components/SectionMarker";
+import NeveCeia from "@/components/misterio/NeveCeia";
+import { COR_NATAL, NATAL } from "@/lib/natal";
 import { buildWhatsAppLink, DIAGNOSTICO_CTA, sectionMarkers } from "@/data/content";
 import { MQ, movimentoLiberado } from "@/lib/motion";
 import { circulo, PONTO_PX, raioQueCobre } from "@/lib/ponto";
@@ -16,6 +18,9 @@ type Props = {
   texto?: string;
   botao?: string;
   mensagem?: string;
+  // Temporada de Natal: neve branca caindo atrás do fecho e fundo vermelho.
+  neve?: boolean;
+  fundo?: string;
 };
 
 // Fecho com o mesmo gesto da abertura: o ponto da marca reaparece pequeno no
@@ -28,7 +33,12 @@ export default function CTA({
   texto = "Chama no WhatsApp, conta o que trava o seu dia e a gente te mostra como resolver.",
   botao = DIAGNOSTICO_CTA,
   mensagem = "Oi! Quero o diagnóstico gratuito. Posso contar o que trava o meu dia?",
+  neve = NATAL,
+  fundo = NATAL ? COR_NATAL.vermelhoFundo : undefined,
 }: Props) {
+  // Temporada de Natal: fecho vermelho em todas as páginas, sem número no
+  // marcador (o número da margem, branco em difference, ficaria ciano).
+  const numeroVisivel = NATAL ? undefined : numero;
   const secaoRef = useRef<HTMLElement>(null);
   const imaRef = useRef<HTMLSpanElement>(null);
 
@@ -108,10 +118,11 @@ export default function CTA({
   }, []);
 
   return (
-    <section ref={secaoRef} id="comecar" className="section section-invert">
-      <div className="wrap text-center">
+    <section ref={secaoRef} id="comecar" className="section section-invert relative" style={fundo ? { backgroundColor: fundo } : undefined}>
+      {neve && <NeveCeia cor="#fff" densidade={3} alfa={0.7} />}
+      <div className="wrap relative text-center">
         <div className="flex justify-center">
-          <SectionMarker label="Vamos começar" number={numero || undefined} />
+          <SectionMarker label="Vamos começar" number={numeroVisivel || undefined} />
         </div>
         <h2 className="mx-auto max-w-4xl text-[clamp(44px,8vw,112px)] font-black leading-[0.95] tracking-[-0.04em]">
           {titulo}

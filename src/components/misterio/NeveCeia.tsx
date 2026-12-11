@@ -17,12 +17,13 @@ type Props = {
   cor?: string;
   tipo?: "neve" | "cristal";
   densidade?: number; // flocos por 100 000 px² de área
+  alfa?: number; // multiplica a opacidade dos flocos (neve preta no papel da home: mais leve)
   className?: string;
 };
 
 type Floco = { x: number; y: number; r: number; vy: number; fase: number; giro: number; vg: number; a: number };
 
-export default function NeveCeia({ cor = "#ffffff", tipo = "neve", densidade = 6, className = "" }: Props) {
+export default function NeveCeia({ cor = "#ffffff", tipo = "neve", densidade = 6, alfa = 1, className = "" }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -48,7 +49,7 @@ export default function NeveCeia({ cor = "#ffffff", tipo = "neve", densidade = 6
         fase: Math.random() * Math.PI * 2,
         giro: Math.random() * Math.PI,
         vg: (Math.random() - 0.5) * 0.6,
-        a: 0.35 + Math.random() * 0.55,
+        a: (0.35 + Math.random() * 0.55) * alfa,
       };
     };
 
@@ -142,7 +143,7 @@ export default function NeveCeia({ cor = "#ffffff", tipo = "neve", densidade = 6
       cancelAnimationFrame(raf);
       raf = 0;
     };
-  }, [cor, tipo, densidade]);
+  }, [cor, tipo, densidade, alfa]);
 
   return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} />;
 }
