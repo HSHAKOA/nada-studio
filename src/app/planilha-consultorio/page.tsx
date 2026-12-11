@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import MetaPixel from "@/components/venda/MetaPixel";
 import { metadadosDePagina } from "@/lib/metadados";
 import BotaoVenda from "@/components/venda/BotaoVenda";
 import BarraVenda from "@/components/venda/BarraVenda";
@@ -124,6 +125,7 @@ export default function PlanilhaConsultorioPage() {
   const [antes, depois] = DOBRA.titulo.split(DOBRA.destaque);
   return (
     <div className="bg-white font-sans text-[#111827]">
+      <MetaPixel conteudo="Planilha do Consultório" valor={27} />
       <p className="bg-[#facc15] px-4 py-2.5 text-center text-[12px] font-black uppercase tracking-[0.06em] text-black md:text-[14px]">
         {FAIXA}
       </p>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import MetaPixel from "@/components/venda/MetaPixel";
 import Image from "next/image";
 import { metadadosDePagina } from "@/lib/metadados";
 import NadaWordmark from "@/components/NadaWordmark";
@@ -43,6 +44,7 @@ function Preco({ escuro = false }: { escuro?: boolean }) {
 export default function KitAgenciaPage() {
   return (
     <>
+      <MetaPixel conteudo="Kit de ferramentas da agência pequena" valor={47} />
       <header className="wrap flex h-16 items-center">
         <NadaWordmark className="w-[96px]" />
       </header>

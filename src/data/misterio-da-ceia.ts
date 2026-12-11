@@ -9,7 +9,7 @@
 
 // Link do checkout da Ticto (oferta OF2912510, R$ 37 à vista, sem taxa
 // repassada ao comprador). Os botões completam com a UTM do anúncio no clique.
-// Sem pixel nesta página: o Purchase é disparado pela Ticto no checkout.
+// Pixel: PageView e ViewContent saem desta página (components/venda/MetaPixel); InitiateCheckout e Purchase saem da Ticto, no checkout.
 export const CHECKOUT = "https://checkout.ticto.app/OF2912510";
 
 export const JOGO = {
