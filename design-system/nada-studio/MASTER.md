@@ -40,7 +40,7 @@ Exceções reais (as únicas):
 - Logos da lista Ferramentas, na página Sobre: cada um na cor da própria marca, com o nome em preto /70 (decisão do João, 04/10/2026; ver [pages/sobre.md](pages/sobre.md)). O logo do Instagram no bloco 004 do Sobre segue a mesma regra.
 - `box-shadow` só como fio (`0 0 0 1px`) em capa clara e como brilho do ponto na abertura (intro e `AberturaNada`).
 - `bg-white/85 backdrop-blur-md` no cabeçalho rolado: legibilidade sobre o conteúdo. É o único blur de fundo do site e não é glassmorphism. O outro desfoque é de passagem: na onda da lista Ferramentas, cada logo sai de foco e volta.
-- Temporada de Natal ([natal.ts](../../src/lib/natal.ts), chave `NATAL`, desligar depois de 25/12/2026): gorro em preto e branco na ponta do N do logotipo (cabeçalho, rodapé e vitrine), neve em tinta leve no hero e neve branca na vitrine `#natal` e na chamada final da home, faixa do rodapé revezando "do nada nasce tudo" e "boas festas". Sem cor nova: o gorro e a neve usam só preto e branco.
+- Temporada de Natal ([natal.ts](../../src/lib/natal.ts), chave `NATAL`, desligar depois de 25/12/2026): a única cor fora do preto e branco é o vermelho de Natal (`COR_NATAL`). Gorro vermelho na ponta do N do logotipo (cabeçalho e rodapé, imagem em `public/natal/gorro.png`), neve de cristais vermelhos leve no hero, chamada final da home em vermelho com neve branca, "boas festas" em vermelho na faixa do rodapé. A temporada não leva a nenhum produto.
 - Buraco negro do Sobre ([BuracoNegro.tsx](../../src/components/3d/BuracoNegro.tsx)): tinta sobre papel, só alfa do preto, e papel onde o disco passa na frente da sombra. O halo em volta da sombra é a zona de distorção da cena, não gradiente decorativo.
 
 ### Logotipo

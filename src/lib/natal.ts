@@ -1,40 +1,31 @@
 // Temporada de Natal do site. Uma chave só: com `NATAL = false` o site volta
-// ao normal (gorro, neve, vitrine de Natal e textos da temporada saem juntos).
-// Desligar depois de 25/12/2026.
-import { DOBRA as DOBRA_CEIA, JOGO } from "@/data/misterio-da-ceia";
-import { DOBRA as DOBRA_KIT, KIT } from "@/data/kit-confeiteira";
-
+// ao normal (gorro, neve, vermelho e textos da temporada saem juntos).
+// Desligar depois de 25/12/2026. O site não liga a temporada a nenhum produto.
 export const NATAL = true;
 
-// Os dois produtos de Natal, com o texto e o preço das próprias páginas de
-// venda (mudou lá, muda aqui sozinho).
-export const PRODUTOS_NATAL = [
-  {
-    num: "01",
-    nome: JOGO.nome,
-    texto: DOBRA_CEIA.descricao,
-    preco: JOGO.preco,
-    precoDe: JOGO.precoDe,
-    href: "/misterio-da-ceia",
-    rotulo: "Ver o jogo",
-  },
-  {
-    num: "02",
-    nome: KIT.nome,
-    texto: DOBRA_KIT.titulo,
-    preco: KIT.preco,
-    precoDe: KIT.precoDe,
-    href: "/kit-confeiteira",
-    rotulo: "Ver o kit",
-  },
-] as const;
+// Vermelho de Natal: a única cor da temporada, fora do preto e branco.
+// `vermelho` no papel (neve do hero); `vermelhoFundo` na chamada final;
+// `vermelhoClaro` sobre o preto (faixa do rodapé).
+export const COR_NATAL = {
+  vermelho: "#C1121F",
+  vermelhoFundo: "#9E1620",
+  vermelhoClaro: "#E5383B",
+};
+
+// Gorro sobre a ponta do N do logotipo (cabeçalho e rodapé).
+// Pra trocar o gorro: substituir public/natal/gorro.png por outro PNG com
+// fundo transparente, recortado rente ao desenho, com a barra embaixo. Se o
+// novo tiver outra proporção, ajustar posição e tamanho aqui (em % da caixa
+// do logotipo: viewBox 2569 × 1285, ponta do N em x ≈ 31%, y ≈ 0).
+export const GORRO_NATAL = {
+  src: "/natal/gorro.png",
+  esquerda: "19%",
+  topo: "-26%",
+  largura: "27%",
+  giro: "-12deg",
+};
 
 export const NATAL_TEXTO = {
-  marcador: "Natal",
-  numero: "2026",
-  titulo: "Do nada nasce o Natal",
-  lead: "Dois produtos digitais da NADA Studio pra usar ainda neste fim de ano. Pagamento no Pix ou no cartão, e o acesso chega assim que o pagamento é aprovado.",
-  hero: "Natal na NADA Studio: produtos a partir de R$ 27",
   cta: {
     titulo: "Bora começar 2027 com o tempo de volta?",
   },

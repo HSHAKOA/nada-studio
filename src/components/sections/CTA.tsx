@@ -17,8 +17,9 @@ type Props = {
   texto?: string;
   botao?: string;
   mensagem?: string;
-  // Temporada de Natal: neve branca caindo atrás do fecho.
+  // Temporada de Natal: neve branca caindo atrás do fecho e fundo vermelho.
   neve?: boolean;
+  fundo?: string;
 };
 
 // Fecho com o mesmo gesto da abertura: o ponto da marca reaparece pequeno no
@@ -32,6 +33,7 @@ export default function CTA({
   botao = DIAGNOSTICO_CTA,
   mensagem = "Oi! Quero o diagnóstico gratuito. Posso contar o que trava o meu dia?",
   neve = false,
+  fundo,
 }: Props) {
   const secaoRef = useRef<HTMLElement>(null);
   const imaRef = useRef<HTMLSpanElement>(null);
@@ -112,7 +114,7 @@ export default function CTA({
   }, []);
 
   return (
-    <section ref={secaoRef} id="comecar" className="section section-invert relative">
+    <section ref={secaoRef} id="comecar" className="section section-invert relative" style={fundo ? { backgroundColor: fundo } : undefined}>
       {neve && <NeveCeia cor="#fff" densidade={3} alfa={0.7} />}
       <div className="wrap relative text-center">
         <div className="flex justify-center">
