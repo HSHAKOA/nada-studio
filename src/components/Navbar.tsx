@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks, WHATSAPP_LINK } from "@/data/content";
 import NadaWordmark from "./NadaWordmark";
+import { NATAL_ATIVO } from "@/data/temporada";
 import TrocaDeLetras from "./TrocaDeLetras";
 import { travarScroll } from "@/lib/scrollLock";
 import { MQ } from "@/lib/motion";
@@ -110,7 +111,7 @@ export default function Navbar() {
           aria-label="NADA Studio, início"
           className="relative transition-transform duration-300 ease-[var(--ease-out)] hover:scale-[1.03] active:scale-[0.97]"
         >
-          <NadaWordmark className="w-[120px]" />
+          <NadaWordmark className="w-[120px]" gorro={NATAL_ATIVO} />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-8 menu:flex">

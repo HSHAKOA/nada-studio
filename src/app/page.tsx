@@ -10,6 +10,8 @@ import WhatWeDo from "@/components/sections/WhatWeDo";
 import Pricing from "@/components/sections/Pricing";
 import CTA from "@/components/sections/CTA";
 import Footer from "@/components/Footer";
+import VitrineNatal from "@/components/natal/VitrineNatal";
+import { NATAL_ATIVO } from "@/data/temporada";
 import { HERO_LOCAL } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -29,6 +31,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero local={HERO_LOCAL} />
+        {/* Temporada de Natal 2026: sai quando NATAL_ATIVO for false. */}
+        {NATAL_ATIVO && <VitrineNatal />}
         <WhatWeDo />
         <Symptoms />
         <BeforeAfter />
