@@ -6,6 +6,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import MotionRoot from "@/components/MotionRoot";
 import { faqItems } from "@/data/content";
+import NeveNatal from "@/components/natal/NeveNatal";
 
 // Reserva de fonte própria (@font-face "Archivo Reserva" e "Inter Reserva" em
 // globals.css) no lugar da automática do next/font: aquela é uma só, medida no
@@ -178,6 +179,8 @@ export default function RootLayout({
       <body>
         <SmoothScroll />
         <MotionRoot />
+        {/* Temporada de Natal (src/lib/natal.ts): neve nas páginas institucionais. */}
+        <NeveNatal />
         {/* Troca de página: conteúdo sai em 150 ms e entra em 250 ms. */}
         <ViewTransition update="pagina" default="none">
           {children}
