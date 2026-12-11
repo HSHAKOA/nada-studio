@@ -5,7 +5,7 @@
 // Link do checkout da Ticto, sem parâmetros: todos os botões de compra usam
 // este link e completam com a UTM do anúncio no clique. Se ficar vazio, os
 // botões levam para a oferta da própria página (#oferta).
-// Sem pixel nesta página: o Purchase é disparado pela Ticto no checkout.
+// Pixel: PageView e ViewContent saem desta página (components/venda/MetaPixel); InitiateCheckout e Purchase saem da Ticto, no checkout.
 export const CHECKOUT = "https://checkout.ticto.app/OB58C5C6D";
 
 export const KIT = {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import MetaPixel from "@/components/venda/MetaPixel";
 import { metadadosDePagina } from "@/lib/metadados";
 import NadaWordmark from "@/components/NadaWordmark";
 import SectionMarker from "@/components/SectionMarker";
@@ -83,6 +84,7 @@ function PrintsKit() {
 export default function KitConfeiteiraPage() {
   return (
     <>
+      <MetaPixel conteudo="Kit encomendas de Natal da confeiteira" valor={27} />
       <header className="wrap flex h-16 items-center">
         <NadaWordmark className="w-[96px]" />
       </header>

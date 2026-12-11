@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import MetaPixel from "@/components/venda/MetaPixel";
 import { metadadosDePagina } from "@/lib/metadados";
 import { buildWhatsAppLink } from "@/data/content";
 import NadaWordmark from "@/components/NadaWordmark";
@@ -88,6 +89,7 @@ function Estrela({ cor = DOURADO, tamanho = 14, className = "" }: { cor?: string
 export default function MisterioDaCeiaPage() {
   return (
     <div style={{ backgroundColor: PAPEL, color: TINTA }}>
+      <MetaPixel conteudo="Mistério da Ceia — O Presente Desaparecido" valor={37} />
       <header className="wrap flex h-16 items-center justify-between">
         <NadaWordmark className="w-[96px]" />
         <span className="flex items-center gap-1.5" aria-hidden>
