@@ -5,7 +5,7 @@
 // Link do checkout da Ticto, sem parâmetros. Vazio: os botões levam pra
 // oferta da própria página (#oferta). Sem pixel nesta página: o Purchase é
 // disparado pela Ticto no checkout.
-export const CHECKOUT = "";
+export const CHECKOUT = "https://checkout.ticto.app/OD2C8EE50";
 
 export const KIT = {
   nome: "Planilha do Consultório",
