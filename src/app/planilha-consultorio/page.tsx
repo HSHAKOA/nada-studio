@@ -238,7 +238,7 @@ export default function PlanilhaConsultorioPage() {
         </span>
       </footer>
 
-      <BarraCompra nome={KIT.nome} preco={KIT.preco} checkout={CHECKOUT} />
+      <BarraCompra nome={KIT.nome} preco={KIT.preco} checkout={CHECKOUT} texto="Quero a planilha" />
     </>
   );
 }
