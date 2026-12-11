@@ -19,9 +19,9 @@ export const COR_NATAL = {
 // do logotipo: viewBox 2569 × 1285, ponta do N em x ≈ 31%, y ≈ 0).
 export const GORRO_NATAL = {
   src: "/natal/gorro.png",
-  esquerda: "19%",
-  topo: "-26%",
-  largura: "27%",
+  esquerda: "20%",
+  topo: "-20%",
+  largura: "25%",
   giro: "-12deg",
 };
 
