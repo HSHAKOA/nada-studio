@@ -130,7 +130,7 @@ export const OFERTA = {
   ],
   rotuloPreco: "Pagamento único. Pix ou cartão.",
   comparacao: "Menos do que você cobra por uma sessão.",
-  urgencia: "Preço de lançamento. Esse valor não fica pra sempre.",
+  urgencia: "Esse valor de lançamento não fica pra sempre.",
 };
 
 export const GARANTIA = {
