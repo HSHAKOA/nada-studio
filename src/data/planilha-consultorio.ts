@@ -15,14 +15,14 @@ export const KIT = {
   botaoCurto: "Quero a minha",
 };
 
-// Faixa do topo: só fatos da oferta, sem prazo nem escassez.
-export const FAIXA = "Pagamento único • Sem mensalidade • Acesso na hora";
+// Faixa do topo: só fatos da oferta. A contagem de dias, quando aparece, é real.
+export const FAIXA = "Preço de lançamento • Pagamento único • Acesso na hora";
 
 export const DOBRA = {
   selo: "Pra psicólogo e fisioterapeuta",
   titulo: "Agenda cheia e conta vazia no fim do mês?",
   destaque: "conta vazia",
-  sub: "Lance cada sessão pelo celular em segundos e descubra quanto sobrou de verdade, quanto guardar pro imposto e quanto cobrar pela sessão.",
+  sub: "Pare de atender no escuro. Lance cada sessão pelo celular e veja na hora quanto sobrou, quanto separar pro imposto e quanto cobrar.",
   checks: [
     "Pronta pra usar no celular, no Google Planilhas ou no Excel",
     "Mostra quanto sobrou no mês, sem você fazer conta",
@@ -58,7 +58,7 @@ export const PRINTS = {
 };
 
 export const DORES = {
-  titulo: "Você se reconhece em alguma dessas?",
+  titulo: "Se duas dessas são você, tem dinheiro escapando do seu consultório",
   itens: [
     "Atende a semana inteira e não sabe quanto sobrou no fim do mês.",
     "O dinheiro do consultório e o da casa estão misturados na mesma conta.",
@@ -68,6 +68,7 @@ export const DORES = {
     "Já baixou aplicativo de finanças e largou na primeira semana.",
   ],
   virada: "O problema não é quanto você ganha. É não ver pra onde o dinheiro vai.",
+  custo: "E cada mês no escuro é sessão cobrada abaixo do que devia, convênio que não repassou e imposto pegando de surpresa.",
 };
 
 export const SOLUCAO = {
@@ -129,14 +130,23 @@ export const OFERTA = {
   ],
   rotuloPreco: "Pagamento único. Pix ou cartão.",
   comparacao: "Menos do que você cobra por uma sessão.",
+  urgencia: "Preço de lançamento. Esse valor não fica pra sempre.",
 };
 
 export const GARANTIA = {
-  titulo: "Risco zero: 7 dias de garantia",
-  texto: "Comprou, usou e não gostou? Peça em até 7 dias e a Ticto devolve 100% do seu dinheiro. Sem pergunta, sem burocracia.",
+  titulo: "Risco zero: teste por 7 dias",
+  texto: "Compre, lance seus atendimentos e veja o seu mês na tela. Não gostou? Peça em até 7 dias e a Ticto devolve 100% do seu dinheiro. Sem pergunta, sem burocracia. O risco é todo nosso.",
 };
 
 export const PERGUNTAS = [
+  {
+    q: "Não tenho tempo pra planilha.",
+    a: "Lançar um atendimento leva menos tempo que anotar no caderno: data, tipo e valor, escolhendo nas opções. Somar, separar imposto e montar o resumo ela faz sozinha.",
+  },
+  {
+    q: "Já baixei aplicativo e larguei. Por que essa seria diferente?",
+    a: "Porque não tem cadastro, login nem mensalidade. É uma tela pra lançar e uma pra ver o mês. E se não servir pra você, tem 7 dias pra pedir o dinheiro de volta.",
+  },
   {
     q: "Quando eu recebo?",
     a: "Na hora. Assim que o pagamento é aprovado, o acesso chega no e-mail que você usou na compra. Pix e cartão costumam aprovar em instantes.",
@@ -168,6 +178,17 @@ export const PERGUNTAS = [
 ];
 
 export const FECHO = {
-  titulo: "No fim deste mês, você vai saber quanto sobrou?",
-  texto: "Com a planilha, sim. Leva um minuto por dia.",
+  titulo: "Daqui a 30 dias, você vai saber quanto sobrou. Ou vai continuar no chute.",
+  texto: "R$ 27, uma vez, com 7 dias de garantia. A decisão é agora.",
+};
+
+// Âncora: o que custa continuar sem controle, sem número inventado.
+export const CUSTO = {
+  titulo: "Quanto custa continuar sem saber?",
+  itens: [
+    { quanto: "1 sessão", texto: "Um repasse de convênio que não caiu e ninguém percebeu." },
+    { quanto: "O mês inteiro", texto: "Um valor de sessão abaixo do que você precisa, cobrado em todo atendimento." },
+    { quanto: "Um susto", texto: "O imposto chegando quando o dinheiro já foi pras contas da casa." },
+  ],
+  fecho: "A planilha custa R$ 27, uma vez. Menos do que uma sessão sua.",
 };
