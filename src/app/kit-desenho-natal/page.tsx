@@ -146,14 +146,14 @@ export default function KitDesenhoNatalPage() {
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-[18px] leading-snug text-white/85 md:text-[20px] lg:mx-0">{DOBRA.sub}</p>
             </div>
-            <div className="relative mx-auto mt-10 h-[360px] max-w-md md:h-[440px] lg:mt-0">
-              <div className="absolute top-6 left-0 w-[58%] -rotate-6">
+            <div className="relative mx-auto mt-10 h-[420px] max-w-md lg:mt-0">
+              <div className="absolute top-6 left-0 w-[50%] -rotate-6">
                 <Folha kit={KITS[0]} prioridade />
               </div>
-              <div className="absolute top-0 right-0 w-[58%] rotate-6">
+              <div className="absolute top-0 right-0 w-[50%] rotate-6">
                 <Folha kit={KITS[2]} />
               </div>
-              <div className="absolute top-14 left-1/2 w-[62%] -translate-x-1/2">
+              <div className="absolute top-14 left-1/2 w-[54%] -translate-x-1/2">
                 <Folha kit={KITS[1]} />
               </div>
             </div>
