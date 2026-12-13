@@ -44,12 +44,14 @@ type Kit = (typeof KITS)[number];
 // `pequena`: versão da dobra, com letra menor e só 3 desenhos, pra caber na folha estreita.
 function Folha({ kit, prioridade = false, pequena = false }: { kit: Kit; prioridade?: boolean; pequena?: boolean }) {
   const exemplos = pequena ? kit.exemplos.slice(0, 3) : kit.exemplos;
+  // string comum: com as 3 capas preenchidas, o ramo sem arte não vira `never` no TypeScript.
+  const capa: string = kit.capa;
   return (
     <div className="relative mx-auto aspect-[1/1.414] w-full max-w-[300px] rounded-lg bg-white p-4 text-[#111827] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]">
-      {kit.capa ? (
+      {capa ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={pequena ? kit.capa.replace(".webp", "-300.webp") : kit.capa}
+          src={pequena ? capa.replace(".webp", "-300.webp") : capa}
           alt={`Desenho do kit ${kit.nome} para colorir`}
           width={600}
           height={848}
