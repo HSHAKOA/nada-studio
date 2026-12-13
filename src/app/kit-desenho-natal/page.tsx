@@ -40,7 +40,9 @@ const AMARELO = "text-[#facc15]";
 type Kit = (typeof KITS)[number];
 
 // Folha A4 do kit. Sem arte ainda, mostra o nome, a idade e alguns desenhos.
-function Folha({ kit, prioridade = false }: { kit: Kit; prioridade?: boolean }) {
+// `pequena`: versão da dobra, com letra menor e só 3 desenhos, pra caber na folha estreita.
+function Folha({ kit, prioridade = false, pequena = false }: { kit: Kit; prioridade?: boolean; pequena?: boolean }) {
+  const exemplos = pequena ? kit.exemplos.slice(0, 3) : kit.exemplos;
   return (
     <div className="relative mx-auto aspect-[1/1.414] w-full max-w-[300px] rounded-lg bg-white p-4 text-[#111827] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]">
       {kit.capa ? (
@@ -53,21 +55,21 @@ function Folha({ kit, prioridade = false }: { kit: Kit; prioridade?: boolean }) 
           loading={prioridade ? undefined : "lazy"}
         />
       ) : (
-        <div className="flex h-full flex-col rounded-md border-[3px] border-dashed border-[#111827]/80 p-4">
+        <div className={`flex h-full flex-col rounded-md border-[3px] border-dashed border-[#111827]/80 ${pequena ? "p-2.5" : "p-4"}`}>
           <p className="text-[12px] font-black uppercase tracking-[0.12em] text-[#b91c1c]">Kit {kit.numero}</p>
-          <p className="mt-1 text-[24px] font-black leading-[1.05]">{kit.nome}</p>
-          <p className="mt-1 text-[14px] font-bold text-black/60">
+          <p className={`mt-1 font-black leading-[1.05] ${pequena ? "text-[16px]" : "text-[24px]"}`}>{kit.nome}</p>
+          <p className={`mt-1 font-bold text-black/60 ${pequena ? "text-[11px]" : "text-[14px]"}`}>
             {kit.idade} • {kit.paginas} desenhos
           </p>
-          <ul className="mt-4 flex flex-col gap-1.5 text-[14px] leading-snug text-black/75">
-            {kit.exemplos.map((e) => (
+          <ul className={`flex flex-col leading-snug text-black/75 ${pequena ? "mt-2 gap-1 text-[11px]" : "mt-4 gap-1.5 text-[14px]"}`}>
+            {exemplos.map((e) => (
               <li key={e} className="flex gap-2">
                 <span aria-hidden className="text-[#16a34a]">★</span>
                 {e}
               </li>
             ))}
           </ul>
-          <p className="mt-auto text-[12px] font-bold text-black/50">PDF A4 para imprimir</p>
+          <p className={`mt-auto font-bold text-black/50 ${pequena ? "text-[10px]" : "text-[12px]"}`}>PDF A4 para imprimir</p>
         </div>
       )}
     </div>
@@ -148,13 +150,13 @@ export default function KitDesenhoNatalPage() {
             </div>
             <div className="relative mx-auto mt-10 h-[420px] max-w-md lg:mt-0">
               <div className="absolute top-6 left-0 w-[50%] -rotate-6">
-                <Folha kit={KITS[0]} prioridade />
+                <Folha kit={KITS[0]} prioridade pequena />
               </div>
               <div className="absolute top-0 right-0 w-[50%] rotate-6">
-                <Folha kit={KITS[2]} />
+                <Folha kit={KITS[2]} pequena />
               </div>
               <div className="absolute top-14 left-1/2 w-[54%] -translate-x-1/2">
-                <Folha kit={KITS[1]} />
+                <Folha kit={KITS[1]} pequena />
               </div>
             </div>
             <div className="mx-auto mt-10 max-w-xl lg:col-span-2 lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-12">
