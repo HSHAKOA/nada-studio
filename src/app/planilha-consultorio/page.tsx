@@ -5,9 +5,11 @@ import BotaoVenda from "@/components/venda/BotaoVenda";
 import BarraVenda from "@/components/venda/BarraVenda";
 import CalculadoraSobra from "@/components/kit/CalculadoraSobra";
 import PerguntasKit from "@/components/kit/PerguntasKit";
+import DiasAno from "@/components/venda/DiasAno";
 import {
   BONUS,
   CHECKOUT,
+  CUSTO,
   DOBRA,
   DORES,
   FAIXA,
@@ -25,8 +27,9 @@ import {
 // Página de venda direta da planilha do consultório. Fora do visual do site
 // de propósito: segue o padrão das páginas low ticket que rodam há meses na
 // Biblioteca de Anúncios (faixa no topo, dor na manchete, prints, preço grande,
-// botão verde repetido, bônus, garantia, perguntas). Só fatos: sem depoimento,
-// sem contador de tempo, sem número de clientes.
+// botão verde repetido, bônus, garantia, perguntas). Preço e botão na primeira
+// tela do celular. Só fatos: sem depoimento, sem número de clientes; a única
+// contagem é a de dias até o ano novo, real e calculada no aparelho.
 // Fora do sitemap e sem indexação enquanto o produto está em teste.
 export const metadata: Metadata = {
   ...metadadosDePagina({
@@ -85,6 +88,20 @@ function Preco({ centro = false }: { centro?: boolean }) {
   );
 }
 
+// Versão curta do preço pra primeira tela do celular: tudo em duas linhas.
+function PrecoCurto() {
+  return (
+    <div className="flex items-end justify-center gap-4 lg:justify-start">
+      <p className="pb-2 text-left text-[14px] font-bold uppercase leading-tight tracking-[0.06em] text-white/75">
+        Lançamento
+        <br />
+        de <s className="text-white/60">{KIT.precoDe}</s> por
+      </p>
+      <p className={`text-[clamp(60px,16vw,88px)] font-black leading-none tracking-[-0.04em] ${AMARELO}`}>{KIT.preco}</p>
+    </div>
+  );
+}
+
 function Selos({ claro = false }: { claro?: boolean }) {
   const cor = claro ? "text-black/60" : "text-white/70";
   return (
@@ -131,37 +148,36 @@ export default function PlanilhaConsultorioPage() {
       </p>
 
       <main>
-        {/* 1. Dobra: dor na manchete, print, preço e botão. */}
-        <section className={`${ESCURO} px-5 pt-8 pb-14 md:pt-14 md:pb-20`}>
+        {/* 1. Dobra: dor na manchete, preço e botão antes de qualquer rolagem no celular. */}
+        <section className={`${ESCURO} px-5 pt-6 pb-14 md:pt-14 md:pb-20`}>
           <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
             <div className="text-center lg:text-left">
               <p className="inline-block rounded-full bg-[#16a34a] px-4 py-1.5 text-[12px] font-black uppercase tracking-[0.1em] text-white md:text-[13px]">
                 {DOBRA.selo}
               </p>
-              <h1 className="mt-5 text-[clamp(36px,9vw,64px)] font-black leading-[1.02] tracking-[-0.03em]">
+              <h1 className="mt-4 text-[clamp(34px,8.8vw,64px)] font-black leading-[1.02] tracking-[-0.03em]">
                 {antes}
                 <span className="text-[#f87171] underline decoration-[#f87171] decoration-4 underline-offset-[6px]">
                   {DOBRA.destaque}
                 </span>
                 {depois}
               </h1>
-              <p className="mx-auto mt-5 max-w-xl text-[18px] leading-snug text-white/85 md:text-[20px] lg:mx-0">{DOBRA.sub}</p>
+              <p className="mx-auto mt-4 max-w-xl text-[17px] leading-snug text-white/85 md:text-[20px] lg:mx-0">{DOBRA.sub}</p>
+              <div className="mx-auto mt-5 max-w-md lg:mx-0">
+                <PrecoCurto />
+                <BotaoVenda texto={KIT.botao} checkout={CHECKOUT} className="mt-4 w-full" />
+                <Selos />
+                <DiasAno className={`mt-3 ${AMARELO}`} />
+              </div>
             </div>
             <div className="mt-10 lg:mt-0">
               <Notebook img={PRINTS.resumo} prioridade />
             </div>
-            <div className="mx-auto mt-10 max-w-xl lg:col-span-2 lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-12">
-              <ul className="flex flex-col gap-3">
-                {DOBRA.checks.map((c) => (
-                  <Check key={c}>{c}</Check>
-                ))}
-              </ul>
-              <div className="mt-10 text-center lg:mt-0">
-                <Preco centro />
-                <BotaoVenda texto={KIT.botao} checkout={CHECKOUT} className="mt-6 w-full max-w-md" />
-                <Selos />
-              </div>
-            </div>
+            <ul className="mx-auto mt-10 flex max-w-xl flex-col gap-3 lg:col-span-2 lg:mt-14 lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-x-12">
+              {DOBRA.checks.map((c) => (
+                <Check key={c}>{c}</Check>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -185,7 +201,26 @@ export default function PlanilhaConsultorioPage() {
             <p className="mt-10 rounded-2xl bg-[#0b2e2f] p-6 text-center text-[clamp(22px,4.5vw,30px)] font-black leading-tight text-white">
               {DORES.virada}
             </p>
-            <Cta claro />
+            <p className="mt-5 text-center text-[18px] font-bold leading-snug text-[#991b1b]">{DORES.custo}</p>
+          </div>
+        </section>
+
+        {/* 2b. Âncora: o custo de continuar sem controle. */}
+        <section className={`${ESCURO} px-5 py-14 md:py-20`}>
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-center text-[clamp(30px,6vw,46px)] font-black leading-[1.05] tracking-[-0.02em]">{CUSTO.titulo}</h2>
+            <ul className="mt-10 grid gap-4 md:grid-cols-3">
+              {CUSTO.itens.map((c) => (
+                <li key={c.quanto} className="rounded-2xl border-2 border-[#f87171]/60 bg-[#0f3d3e] p-6 text-center">
+                  <p className="text-[26px] font-black leading-tight text-[#f87171]">{c.quanto}</p>
+                  <p className="mt-2 text-[16px] leading-snug text-white/80">{c.texto}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mx-auto mt-10 max-w-2xl text-center text-[clamp(22px,4.5vw,32px)] font-black leading-tight">
+              <span className={AMARELO}>{CUSTO.fecho}</span>
+            </p>
+            <Cta />
           </div>
         </section>
 
@@ -284,8 +319,13 @@ export default function PlanilhaConsultorioPage() {
             <div className="mt-8 border-t border-white/15 pt-8">
               <Preco centro />
               <p className="mt-3 text-center text-[15px] font-bold text-[#86efac]">{OFERTA.comparacao}</p>
+              <p className="mt-2 text-center text-[15px] font-black uppercase tracking-[0.04em] text-[#f87171]">{OFERTA.urgencia}</p>
               <BotaoVenda texto={KIT.botao} checkout={CHECKOUT} className="mt-6 w-full" />
               <Selos />
+              <DiasAno className={`mt-3 text-center ${AMARELO}`} />
+              <p className="mt-6 rounded-xl border border-[#16a34a] bg-[#16a34a]/15 p-4 text-center text-[15px] leading-snug text-white/90">
+                <strong className="font-black text-[#86efac]">{GARANTIA.titulo}.</strong> Não gostou, pede o reembolso e recebe 100% de volta.
+              </p>
             </div>
           </div>
         </section>
@@ -304,6 +344,7 @@ export default function PlanilhaConsultorioPage() {
               <p className="mt-3 text-[18px] leading-snug text-black/75">{GARANTIA.texto}</p>
             </div>
           </div>
+          <Cta claro />
         </section>
 
         {/* 9. Perguntas */}
