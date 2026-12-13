@@ -5,6 +5,7 @@ import BotaoVenda from "@/components/venda/BotaoVenda";
 import BarraVenda from "@/components/venda/BarraVenda";
 import PerguntasKit from "@/components/kit/PerguntasKit";
 import {
+  AMOSTRA,
   BONUS,
   CHECKOUT,
   COMO_FUNCIONA,
@@ -48,8 +49,10 @@ function Folha({ kit, prioridade = false, pequena = false }: { kit: Kit; priorid
       {kit.capa ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={kit.capa}
+          src={pequena ? kit.capa.replace(".webp", "-300.webp") : kit.capa}
           alt={`Desenho do kit ${kit.nome} para colorir`}
+          width={600}
+          height={848}
           className="h-full w-full object-contain"
           fetchPriority={prioridade ? "high" : undefined}
           loading={prioridade ? undefined : "lazy"}
@@ -220,6 +223,23 @@ export default function KitDesenhoNatalPage() {
               ))}
             </ul>
             <Cta claro />
+          </div>
+        </section>
+
+        {/* 3b. Amostra de páginas reais */}
+        <section className="bg-[#fff7ed] px-5 py-14 md:py-20">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-center text-[clamp(28px,5.5vw,42px)] font-black leading-[1.05] tracking-[-0.02em]">
+              Veja algumas páginas
+            </h2>
+            <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
+              {AMOSTRA.map((a) => (
+                <li key={a.src} className="rounded-xl bg-white p-2 shadow-[0_10px_25px_-15px_rgba(0,0,0,0.5)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.src} alt={a.alt} width={400} height={566} loading="lazy" className="block h-auto w-full" />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

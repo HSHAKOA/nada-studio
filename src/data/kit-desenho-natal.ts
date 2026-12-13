@@ -31,8 +31,8 @@ export const DOBRA = {
   ],
 };
 
-// Os 3 kits. `capa` fica vazia até as artes saírem: a página mostra a folha
-// com a lista dos desenhos. Com a arte pronta, põe o caminho em public/.
+// Os 3 kits. `capa` é um desenho real do kit (página do PDF). Vazia, a página
+// mostra a folha com a lista dos desenhos.
 export const KITS = [
   {
     numero: 1,
@@ -41,7 +41,7 @@ export const KITS = [
     paginas: 15,
     traco: "Traço bem grosso e desenhos grandes, com poucas áreas para pintar. Dá pra colorir até com giz de cera.",
     exemplos: ["Papai Noel acenando", "Rena filhote", "Árvore com estrela", "Boneco de neve", "Biscoito de gengibre"],
-    capa: "",
+    capa: "/kit-desenho-natal/kit-1.webp",
   },
   {
     numero: 2,
@@ -50,7 +50,7 @@ export const KITS = [
     paginas: 15,
     traco: "Cenas com história e fundo simples. Tem o que descobrir em cada canto da folha.",
     exemplos: ["Duendes embrulhando presentes", "Trenó sobre os telhados", "Casa de biscoito", "Papai Noel na praia", "Cartinha na janela"],
-    capa: "",
+    capa: "/kit-desenho-natal/kit-2.webp",
   },
   {
     numero: 3,
@@ -59,9 +59,19 @@ export const KITS = [
     paginas: 15,
     traco: "Cenas detalhadas, mandalas e páginas pra completar e criar. Pede calma e capricho.",
     exemplos: ["Mandala de flocos de neve", "Vila de Natal", "Ceia de Natal brasileira", "Trem nas montanhas", "Desenhe o seu presente"],
-    capa: "",
+    capa: "/kit-desenho-natal/kit-3.webp",
   },
 ] as const;
+
+// Amostra de páginas reais dos PDFs (6 de 45).
+export const AMOSTRA = [
+  { src: "/kit-desenho-natal/amostra-1.webp", alt: "Pinguim de gorro de Papai Noel, do kit Natalzinho" },
+  { src: "/kit-desenho-natal/amostra-2.webp", alt: "Biscoito de gengibre sorrindo, do kit Natalzinho" },
+  { src: "/kit-desenho-natal/amostra-3.webp", alt: "Papai Noel de bermuda na praia, do kit Oficina do Papai Noel" },
+  { src: "/kit-desenho-natal/amostra-4.webp", alt: "Trenó voando sobre os telhados, do kit Oficina do Papai Noel" },
+  { src: "/kit-desenho-natal/amostra-5.webp", alt: "Cinco bolas de Natal com padrões, do kit Natal Criativo" },
+  { src: "/kit-desenho-natal/amostra-6.webp", alt: "Rena com padrões para colorir, do kit Natal Criativo" },
+];
 
 export const DORES = {
   titulo: "Isso tem acontecido aí?",
