@@ -8,7 +8,7 @@ import { COR_NATAL, NATAL } from "@/lib/natal";
 // poucos e leves, numa camada fixa por cima do conteúdo (sem clique, abaixo
 // do cabeçalho e do menu). A home tem a neve própria do hero; as páginas de
 // venda têm o desenho delas e ficam de fora. Sem movimento: nada é desenhado.
-const FORA = ["/", "/misterio-da-ceia", "/kit-confeiteira", "/kit-agencia", "/planilha-consultorio", "/kit-desenho-natal"];
+const FORA = ["/", "/misterio-da-ceia", "/kit-confeiteira", "/kit-agencia", "/planilha-consultorio", "/kit-desenho-natal", "/kit-anti-golpe"];
 
 export default function NeveNatal() {
   const caminho = usePathname();

@@ -162,15 +162,22 @@ export default function KitAntiGolpePage() {
                 </div>
               </div>
             </div>
+            {/* No celular, preço e botão vêm antes da conversa, pra caber na primeira tela. */}
+            <div className="mx-auto mt-7 max-w-md lg:hidden">
+              <div className="flex items-center gap-4">
+                <div className="shrink-0 text-left">
+                  <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/65">Preço único</p>
+                  <p className="font-display text-[46px] font-black leading-none tracking-[-0.04em] text-[#ffd400]">{KIT.preco}</p>
+                </div>
+                <BotaoVenda texto={KIT.botaoCurto} checkout={CHECKOUT} className="flex-1 !px-4" />
+              </div>
+              <Confianca />
+            </div>
             <div className="relative mt-10 lg:mt-0">
               <div className="absolute top-6 left-[2%] hidden w-[46%] rotate-[-8deg] sm:block">
                 <Pagina img={PRINTS.capa} prioridade />
               </div>
               <ChatAlerta />
-            </div>
-            <div className="mt-10 lg:hidden">
-              <Preco />
-              <Cta className="mt-6" />
             </div>
           </div>
         </section>
