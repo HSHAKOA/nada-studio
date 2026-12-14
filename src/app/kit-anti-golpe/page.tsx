@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   ...metadadosDePagina({
     titulo: "Kit Anti-Golpe da Família",
     descricao:
-      "Os 10 golpes que mais pegam famílias no Brasil, o sinal de alerta de cada um e o que fazer nos primeiros 30 minutos. PDF para imprimir e ler com seus pais e avós.",
+      "10 golpes comuns no Brasil, o sinal de alerta de cada um e o que fazer nos primeiros 30 minutos. PDF para imprimir e ler com seus pais e avós.",
     caminho: "/kit-anti-golpe",
   }),
   robots: { index: false, follow: false },

@@ -19,7 +19,7 @@ export const HERO = {
   selo: "Kit para imprimir e ler com a família",
   titulo: "O golpe chega pelo celular de quem você ama.",
   destaque: "de quem você ama",
-  sub: "Os 10 golpes que mais pegam famílias no Brasil, o sinal de alerta de cada um e o que fazer nos primeiros 30 minutos. Em linguagem simples e letra grande, pra você ler junto com seus pais e avós.",
+  sub: "10 golpes comuns no Brasil, o sinal de alerta de cada um e o que fazer nos primeiros 30 minutos. Em linguagem simples e letra grande, pra você ler junto com seus pais e avós.",
   confianca: ["Pix ou cartão", "Acesso na hora", "7 dias de garantia"],
 };
 
@@ -128,7 +128,7 @@ export const QUIZ = [
 
 // 11. Benefícios práticos.
 export const BENEFICIOS = [
-  { titulo: "Reconhecer antes de pagar", texto: "Os sinais de alerta dos 10 golpes mais comuns, explicados com exemplos do dia a dia." },
+  { titulo: "Reconhecer antes de pagar", texto: "Os sinais de alerta de 10 golpes comuns, explicados com exemplos do dia a dia." },
   { titulo: "Celular configurado em 10 minutos", texto: "Confirmação em duas etapas no WhatsApp, limite do Pix à noite e as outras proteções que já estão no seu celular." },
   { titulo: "Saber o que fazer se acontecer", texto: "Os 7 passos dos primeiros 30 minutos, incluindo o pedido de devolução do Pix ao banco." },
   { titulo: "Família alinhada", texto: "Uma palavra secreta combinada e uma folha com os telefones certos perto do telefone." },
@@ -156,7 +156,7 @@ export const OFERTA = {
   titulo: "Tudo o que você leva hoje",
   inclui: [
     "Kit Anti-Golpe da Família em PDF, 12 páginas A4",
-    "Os 10 golpes mais comuns, com sinal de alerta e o que fazer",
+    "10 golpes comuns, com sinal de alerta e o que fazer",
     "Configurações de 10 minutos para o celular e o banco",
     "Passo a passo dos primeiros 30 minutos depois de um golpe",
     "6 cartões de alerta e a folha de telefones da família",
@@ -187,7 +187,7 @@ export const OBJECOES = [
 // 19. Perguntas frequentes.
 export const PERGUNTAS = [
   { q: "Quando eu recebo?", a: "Na hora. Assim que o pagamento é aprovado, o acesso à área de membros chega no e-mail que você usou na compra." },
-  { q: "O kit garante que eu nunca caia num golpe?", a: "Não. Nenhum material garante isso. O kit mostra como reconhecer os golpes mais comuns e o que fazer na ordem certa, o que já tira muito espaço do golpista." },
+  { q: "O kit garante que eu nunca caia num golpe?", a: "Não. Nenhum material garante isso. O kit mostra como reconhecer golpes comuns e o que fazer na ordem certa, o que já tira muito espaço do golpista." },
   { q: "Ele garante que eu recupere o dinheiro de um golpe?", a: "Não. Ele mostra como pedir ao banco a devolução do Pix pelo mecanismo oficial. A devolução depende do banco e de haver saldo na conta de quem recebeu." },
   { q: "Posso compartilhar com a família?", a: "Pode e deve. Os cartões foram feitos pra imprimir e mandar por foto para quem você quer proteger." },
   { q: "Preciso imprimir?", a: "Não. Dá pra ler no celular. Mas os cartões funcionam melhor impressos, perto do telefone." },
