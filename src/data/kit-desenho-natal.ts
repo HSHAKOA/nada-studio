@@ -5,7 +5,7 @@
 
 // Link do checkout da Ticto, sem parâmetros. Vazio enquanto o produto não
 // está cadastrado: os botões levam pra oferta da própria página (#oferta).
-export const CHECKOUT = "";
+export const CHECKOUT = "https://checkout.ticto.app/O52119BAE";
 
 export const KIT = {
   nome: "Kits de desenho de Natal",
