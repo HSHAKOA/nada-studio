@@ -76,10 +76,8 @@ function Notebook({ img, prioridade = false }: { img: Img; prioridade?: boolean 
 function Preco({ centro = false }: { centro?: boolean }) {
   return (
     <div className={centro ? "text-center" : ""}>
-      <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-white/70">Preço de lançamento</p>
-      <p className="mt-1 text-[17px] font-semibold text-white/80">
-        De <s className="opacity-80">{KIT.precoDe}</s> por apenas
-      </p>
+      <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-white/70">{KIT.rotulo}</p>
+      <p className="mt-1 text-[17px] font-semibold text-white/80">Tudo isso por</p>
       <p className={`text-[clamp(64px,14vw,104px)] font-black leading-none tracking-[-0.04em] ${AMARELO}`}>{KIT.preco}</p>
       <p className="mt-2 text-[15px] text-white/75">{OFERTA.rotuloPreco}</p>
     </div>
@@ -91,9 +89,9 @@ function PrecoCurto() {
   return (
     <div className="flex items-end justify-center gap-4 lg:justify-start">
       <p className="pb-2 text-left text-[14px] font-bold uppercase leading-tight tracking-[0.06em] text-white/75">
-        Lançamento
+        {KIT.rotuloCurto}
         <br />
-        de <s className="text-white/60">{KIT.precoDe}</s> por
+        por
       </p>
       <p className={`text-[clamp(60px,16vw,88px)] font-black leading-none tracking-[-0.04em] ${AMARELO}`}>{KIT.preco}</p>
     </div>
