@@ -3,24 +3,28 @@
 // teto de R$ 110 mil em 2027 e R$ 140 mil em 2028, perdão de dívidas com DAS
 // em dia por 6 meses, excesso de 20%, DASN até 31/5 com multa de 2% ao mês
 // (mínimo R$ 50). Sem depoimento, sem contagem regressiva, sem número inventado.
+// Janeiro/2027: sem preço "de" (a oferta nunca foi vendida por R$ 49,90) e a
+// urgência é real: o DAS vence no dia 20 e o perdão das dívidas pede em dia as
+// guias que vencem nos 6 meses depois de 21/10/2026 (LC 238/2026, art. 5º, § 4º).
 
 export const CHECKOUT = "https://checkout.ticto.app/OD8C9C11F";
 
 export const KIT = {
   nome: "Planilha do MEI 2027",
   preco: "R$ 37",
-  precoDe: "R$ 49,90",
+  rotulo: "Pagamento único",
+  rotuloCurto: "Uma vez só",
   botao: "Quero minha planilha agora",
   botaoCurto: "Quero a minha",
 };
 
-export const FAIXA = "Atualizada com a lei nova do MEI • Pagamento único • Acesso na hora";
+export const FAIXA = "Teto de R$ 110 mil vale desde 1º de janeiro • Pagamento único • Acesso na hora";
 
 export const DOBRA = {
-  selo: "Lei nova: teto de R$ 110 mil em 2027",
+  selo: "2027 começou: o teto do MEI agora é R$ 110 mil",
   titulo: "O teto do MEI subiu. Você sabe quanto falta pra estourar o seu?",
   destaque: "estourar",
-  sub: "Lance suas vendas pelo celular e a planilha mostra quanto do teto você já usou, quando vence cada DAS e os números prontos pra declaração anual.",
+  sub: "Comece a contar do dia 1º de janeiro. Lance suas vendas pelo celular e a planilha mostra quanto do teto você já usou, quando vence cada DAS e os números prontos pra declaração anual.",
   checks: [
     "Termômetro do teto de R$ 110 mil, com alerta quando passar de 70%",
     "Separa o dinheiro da empresa do seu dinheiro pessoal",
@@ -81,7 +85,7 @@ export const CUSTO = {
   titulo: "Quanto custa não acompanhar?",
   itens: [
     { quanto: "R$ 132 mil", texto: "É 20% acima do teto de 2027. Passou disso no ano, você deixa de ser MEI desde janeiro." },
-    { quanto: "6 meses", texto: "É o tempo de DAS em dia que a lei pede pra manter o perdão das dívidas antigas." },
+    { quanto: "Até abril", texto: "A lei pede em dia os DAS que vencem de novembro de 2026 a abril de 2027 pra manter o perdão das dívidas antigas." },
     { quanto: "2% ao mês", texto: "É a multa da declaração anual entregue depois de 31 de maio, no mínimo R$ 50." },
   ],
   fecho: "A planilha custa R$ 37, uma vez. Menos que a multa mínima da declaração atrasada.",
@@ -142,7 +146,7 @@ export const OFERTA = {
   ],
   rotuloPreco: "Pagamento único. Pix ou cartão.",
   comparacao: "Menos que a multa mínima da declaração atrasada.",
-  urgencia: "Esse valor de lançamento não fica pra sempre.",
+  urgencia: "O DAS de janeiro vence no dia 20. Comece o ano com ele marcado.",
 };
 
 export const AVISO =
@@ -168,7 +172,7 @@ export const PERGUNTAS = [
   },
   {
     q: "Como funciona o perdão das dívidas?",
-    a: "A lei perdoa dívidas antigas do MEI com a União, desde que o DAS fique em dia nos 6 meses seguintes. O checklist do bônus mostra o passo a passo.",
+    a: "A lei perdoa dívidas do MEI com a União constituídas até 13 de outubro de 2026. Pra manter o perdão, os DAS que vencem nos 6 meses depois da lei precisam ficar em dia: na prática, as guias de novembro de 2026 a abril de 2027. O checklist do bônus mostra o passo a passo. Confirme o seu caso com um contador.",
   },
   {
     q: "Ela faz a minha declaração?",
@@ -197,6 +201,6 @@ export const PERGUNTAS = [
 ];
 
 export const FECHO = {
-  titulo: "O teto subiu. Agora é acompanhar ou continuar no chute.",
+  titulo: "2027 já começou. Acompanhe o teto desde o primeiro mês.",
   texto: "R$ 37, uma vez, com 7 dias de garantia.",
 };
